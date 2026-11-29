@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_kb_title">Nika keyboard</string>
+    <string name="nika_kb_summary">Check whether the phone sees the keyboard of Nika and open the keyboard settings</string>
+    <string name="nika_kb_yes">yes</string>
+    <string name="nika_kb_no">no</string>
+    <string name="nika_kb_declared">The keyboard is in the app</string>
+    <string name="nika_kb_known">The phone sees it</string>
+    <string name="nika_kb_on">It is switched on</string>
+    <string name="nika_kb_open">Keyboard settings</string>
+    <string name="nika_kb_pick">Choose keyboard</string>
+    <string name="nika_kb_hint">Open the keyboard settings, switch on "Nika: number buttons", then press Choose keyboard.</string>
+</resources>

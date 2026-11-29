@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_kb_title">Клавіатура Ніки</string>
+    <string name="nika_kb_summary">Перевірити, чи телефон бачить клавіатуру Ніки, і відкрити налаштування клавіатур</string>
+    <string name="nika_kb_yes">так</string>
+    <string name="nika_kb_no">ні</string>
+    <string name="nika_kb_declared">Клавіатура є в програмі</string>
+    <string name="nika_kb_known">Телефон її бачить</string>
+    <string name="nika_kb_on">Вона увімкнена</string>
+    <string name="nika_kb_open">Налаштування клавіатур</string>
+    <string name="nika_kb_pick">Вибрати клавіатуру</string>
+    <string name="nika_kb_hint">Відкрийте налаштування клавіатур, увімкніть «Ніка: цифрові кнопки», потім натисніть «Вибрати клавіатуру».</string>
+</resources>

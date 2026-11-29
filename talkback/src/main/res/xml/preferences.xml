@@ -175,6 +175,14 @@
         android:key="@string/pref_backup_restore_key"
         android:title="@string/settings_backup_title" />
     <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+        android:key="pref_nika_keyboard"
+        android:summary="@string/nika_kb_summary"
+        android:title="@string/nika_kb_title">
+      <intent
+          android:targetClass="com.google.android.accessibility.talkback.preference.base.NikaKeyboardActivity"
+          android:targetPackage="ua.nika.smartkey" />
+    </com.google.android.accessibility.material.preference.AccessibilitySuitePreference>
+    <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
         android:fragment="com.google.android.accessibility.talkback.preference.base.HelpFeedbackFragment"
         android:key="pref_nika_help_feedback"
         android:summary="@string/nika_hf_summary"

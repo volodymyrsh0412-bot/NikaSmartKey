@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_kb_title">Клавіятура Нікі</string>
+    <string name="nika_kb_summary">Праверыць, ці бачыць тэлефон клавіятуру Нікі, і адкрыць налады клавіятур</string>
+    <string name="nika_kb_yes">так</string>
+    <string name="nika_kb_no">не</string>
+    <string name="nika_kb_declared">Клавіятура ёсць у праграме</string>
+    <string name="nika_kb_known">Тэлефон яе бачыць</string>
+    <string name="nika_kb_on">Яна ўключана</string>
+    <string name="nika_kb_open">Налады клавіятур</string>
+    <string name="nika_kb_pick">Выбраць клавіятуру</string>
+    <string name="nika_kb_hint">Адкрыйце налады клавіятур, уключыце «Ніка: лічбавыя кнопкі», потым націсніце «Выбраць клавіятуру».</string>
+</resources>

@@ -28,6 +28,7 @@ import com.google.android.accessibility.utils.SharedPreferencesUtils
 object NikaMenuOrder {
   const val ORDER_KEY = "nika_menu_order"
   const val HIDDEN_KEY = "nika_menu_hidden"
+  const val DELETED_KEY = "nika_menu_deleted"
   const val TITLES_KEY = "nika_menu_titles"
   const val CUSTOM_KEY = "nika_menu_custom"
   private const val SEP = "\n"
@@ -71,7 +72,8 @@ object NikaMenuOrder {
       } catch (e: RuntimeException) {
         ""
       }
-    return if (raw.isEmpty()) mutableListOf() else raw.split(SEP).filter { it.isNotEmpty() }.toMutableList()
+    // Only real keys ("i:..." or "t:...") are kept: a piece of a title that has several lines is not a key.
+    return if (raw.isEmpty()) mutableListOf() else raw.split(SEP).filter { it.startsWith("i:") || it.startsWith("t:") }.toMutableList()
   }
 
   @JvmStatic
@@ -117,11 +119,15 @@ object NikaMenuOrder {
   fun titleOf(context: Context, key: String): String =
     loadTitles(context)[key] ?: key.substringAfter(":")
 
+  private fun titleOfItem(item: ContextMenuItem): String = (item.title?.toString() ?: "").replace('\n', ' ').trim()
+
   private fun keyOf(context: Context, item: ContextMenuItem): String {
-    val title = item.title?.toString() ?: ""
+    val title = titleOfItem(item)
     return try {
       val id = item.itemId
-      if (id > 0) "i:" + context.resources.getResourceEntryName(id) else "t:$title"
+      val name = if (id > 0) context.resources.getResourceEntryName(id) else ""
+      // Commands of scripts share one id, so each of them is known by its title.
+      if (id > 0 && name != "script_command") "i:$name" else "t:$title"
     } catch (e: Exception) {
       "t:$title"
     }
@@ -150,13 +156,21 @@ object NikaMenuOrder {
     return result
   }
 
-  /** The list for the settings screen: the saved order plus the items that are switched on. */
+  /** The list for the settings screen: the saved order plus the items that are switched on. One row for one title. */
   @JvmStatic
   fun listForScreen(context: Context): List<Pair<String, String>> {
     val order = load(context, ORDER_KEY)
     val titles = loadTitles(context)
+    val old = "i:script_command"
     var changed = false
+    if (order.remove(old)) changed = true
+    val gone = load(context, DELETED_KEY)
+    if (gone.remove(old)) save(context, DELETED_KEY, gone)
+    val deletedTitles = HashSet<String>()
+    for (k in gone) deletedTitles.add(titles[k] ?: k.substringAfter(":"))
+    if (order.removeAll { gone.contains(it) || deletedTitles.contains(titles[it] ?: it.substringAfter(":")) }) changed = true
     for ((key, title) in switchedOn(context)) {
+      if (gone.contains(key) || deletedTitles.contains(title)) continue
       if (!order.contains(key)) {
         order.add(key)
         changed = true
@@ -166,8 +180,18 @@ object NikaMenuOrder {
         saveTitles(context, titles)
       }
     }
+    val seen = HashSet<String>()
+    if (order.removeAll { !seen.add(titles[it] ?: it.substringAfter(":")) }) changed = true
     if (changed) save(context, ORDER_KEY, order)
     return order.map { Pair(it, titles[it] ?: it.substringAfter(":")) }
+  }
+
+  /** The items that the person deleted from the list, as (key, title), one for one title. */
+  @JvmStatic
+  fun deletedList(context: Context): List<Pair<String, String>> {
+    val titles = loadTitles(context)
+    val seen = HashSet<String>()
+    return load(context, DELETED_KEY).map { Pair(it, titles[it] ?: it.substringAfter(":")) }.filter { seen.add(it.second) }
   }
 
   /**
@@ -179,17 +203,27 @@ object NikaMenuOrder {
     try {
       val stored = load(context, ORDER_KEY)
       val hidden = load(context, HIDDEN_KEY).toHashSet()
-      val keys = items.map { keyOf(context, it) }
+      hidden.addAll(load(context, DELETED_KEY))
       val titles = loadTitles(context)
+      val known = LinkedHashSet<String>()
+      known.addAll(stored)
+      known.addAll(hidden)
+      // An item that is known under another key but has the same title is the same item.
+      val keys =
+        items.map { item ->
+          val k = keyOf(context, item)
+          val title = titleOfItem(item)
+          if (known.contains(k) || title.isEmpty()) k else (known.firstOrNull { it != k && titles[it] == title } ?: k)
+        }
       var titlesChanged = false
       var changed = false
       for ((i, k) in keys.withIndex()) {
-        val t = items[i].title?.toString() ?: ""
+        val t = titleOfItem(items[i])
         if (t.isNotEmpty() && titles[k] != t) {
           titles[k] = t
           titlesChanged = true
         }
-        if (stored.contains(k)) continue
+        if (stored.contains(k) || hidden.contains(k)) continue
         var at = -1
         for (j in i + 1 until keys.size) {
           val idx = stored.indexOf(keys[j])

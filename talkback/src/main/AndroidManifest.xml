@@ -545,5 +545,9 @@
                 android:name="android.view.im"
                 android:resource="@xml/nika_t9_method" />
         </service>
+            <activity
+            android:name="com.google.android.accessibility.talkback.preference.base.NikaKeyboardActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
     </application>
 </manifest>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_kb_title">Klawiatura Niki</string>
+    <string name="nika_kb_summary">Sprawdź, czy telefon widzi klawiaturę Niki, i otwórz ustawienia klawiatur</string>
+    <string name="nika_kb_yes">tak</string>
+    <string name="nika_kb_no">nie</string>
+    <string name="nika_kb_declared">Klawiatura jest w aplikacji</string>
+    <string name="nika_kb_known">Telefon ją widzi</string>
+    <string name="nika_kb_on">Jest włączona</string>
+    <string name="nika_kb_open">Ustawienia klawiatur</string>
+    <string name="nika_kb_pick">Wybierz klawiaturę</string>
+    <string name="nika_kb_hint">Otwórz ustawienia klawiatur, włącz „Nika: przyciski cyfr”, potem naciśnij „Wybierz klawiaturę”.</string>
+</resources>

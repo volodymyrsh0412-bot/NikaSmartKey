@@ -289,4 +289,9 @@
             app:singleLineTitle="false"
             android:summary="@string/summary_braile_display_preferences"/>
     </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
+    <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+        android:fragment="com.google.android.accessibility.talkback.preference.base.MenuOrderFragment"
+        android:key="pref_nika_menu_order"
+        android:summary="@string/nika_mo_summary"
+        android:title="@string/nika_mo_title" />
 </PreferenceScreen>
