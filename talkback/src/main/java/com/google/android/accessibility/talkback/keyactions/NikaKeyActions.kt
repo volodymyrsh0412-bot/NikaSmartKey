@@ -229,6 +229,96 @@ class NikaKeyActions(private val service: TalkBackService) {
     return parts.toString().trim()
   }
 
+  private val comboDownAt = HashMap<Int, Long>()
+  private val comboSwallow = HashSet<Int>()
+  private val comboSlots =
+    listOf(
+      "up_down", "left_right", "up_left", "up_right", "down_left", "down_right",
+      "up_d1", "up_d2", "down_d1", "down_d2", "left_d1", "left_d2", "right_d1", "right_d2",
+      "d1_d2", "d2_d3", "d1_d3", "d4_d5", "d5_d6", "d4_d6",
+    )
+
+  private fun helpOn(): Boolean = com.google.android.accessibility.talkback.macros.NikaHelpMode.on
+
+  private fun comboName(code: Int): String? =
+    when (code) {
+      KeyEvent.KEYCODE_DPAD_UP -> "up"
+      KeyEvent.KEYCODE_DPAD_DOWN -> "down"
+      KeyEvent.KEYCODE_DPAD_LEFT -> "left"
+      KeyEvent.KEYCODE_DPAD_RIGHT -> "right"
+      in KeyEvent.KEYCODE_0..KeyEvent.KEYCODE_9 -> "d" + (code - KeyEvent.KEYCODE_0)
+      in KeyEvent.KEYCODE_NUMPAD_0..KeyEvent.KEYCODE_NUMPAD_9 -> "d" + (code - KeyEvent.KEYCODE_NUMPAD_0)
+      else -> null
+    }
+
+  private fun comboSlotOf(a: Int, b: Int): String? {
+    val x = comboName(a) ?: return null
+    val y = comboName(b) ?: return null
+    if (x == y) return null
+    return when {
+      comboSlots.contains(x + "_" + y) -> x + "_" + y
+      comboSlots.contains(y + "_" + x) -> y + "_" + x
+      else -> null
+    }
+  }
+
+  private fun comboAction(prefs: SharedPreferences, slot: String): String {
+    val key = actionKey("k_" + slot, "tap1")
+    val first = prefs.getString(key, null)
+    if (first != null && first != UNASSIGNED) return first
+    val second =
+      try {
+        PreferenceManager.getDefaultSharedPreferences(service).getString(key, null)
+      } catch (e: RuntimeException) {
+        null
+      }
+    return if (second != null && second != UNASSIGNED) second else UNASSIGNED
+  }
+
+  /** The first pair of the keys that has an action. */
+  private fun comboInSet(prefs: SharedPreferences, keys: Collection<Int>): String? {
+    val list = keys.toList()
+    for (i in list.indices) {
+      for (j in i + 1 until list.size) {
+        val slot = comboSlotOf(list[i], list[j]) ?: continue
+        if (comboAction(prefs, slot) != UNASSIGNED) return slot
+      }
+    }
+    return null
+  }
+
+  /** Two keys pressed together (the second comes while the first is still down) run the action of the pair. */
+  private fun comboPreHandle(event: KeyEvent, prefs: SharedPreferences, inEditField: Boolean): Boolean {
+    try {
+      if (capturing) return false
+      val code = event.keyCode
+      if (event.action == KeyEvent.ACTION_UP) {
+        comboDownAt.remove(code)
+        return comboSwallow.remove(code) && !helpOn()
+      }
+      if (event.action != KeyEvent.ACTION_DOWN) return false
+      if (event.repeatCount > 0) return comboSwallow.contains(code) && !helpOn()
+      val now = android.os.SystemClock.uptimeMillis()
+      val others = comboDownAt.filter { it.key != code && now - it.value < 1500L }.keys.toList()
+      comboDownAt[code] = now
+      if (helpOn()) return false
+      if (!prefs.getBoolean(PREF_ENABLED, true)) return false
+      if (inEditField && prefs.getBoolean(PREF_SKIP_EDIT, true)) return false
+      for (other in others) {
+        val slot = comboSlotOf(other, code) ?: continue
+        val action = comboAction(prefs, slot)
+        if (action == UNASSIGNED) continue
+        helpCancelPending()
+        comboSwallow.add(other)
+        comboSwallow.add(code)
+        perform(action)
+        return true
+      }
+      return false
+    } catch (e: Throwable) {
+      return false
+    }
+  }
   /** Help mode: while it is on a key is only described; the key with the help action ends it. */
   private fun helpPreHandle(event: KeyEvent, prefs: SharedPreferences): Boolean {
     try {
@@ -262,7 +352,26 @@ class NikaKeyActions(private val service: TalkBackService) {
         help.toggle(service)
         return true
       }
-      help.touch(service)
+      val comboSlotHelp = comboInSet(prefs, helpPressed)
+      if (comboSlotHelp != null) {
+        helpCancelPending()
+        helpSwallow = true
+        val comboAct = comboAction(prefs, comboSlotHelp)
+        if (comboAct == com.google.android.accessibility.talkback.macros.NikaMacroActions.HELP) {
+          help.toggle(service)
+          return true
+        }
+        help.touch(service)
+        val comboNames = helpPressed.map { help.keyName(service, it) }
+        val comboAnd = " " + service.getString(com.google.android.accessibility.talkback.R.string.nika_help_and) + " "
+        help.say(
+          service,
+          service.getString(com.google.android.accessibility.talkback.R.string.nika_help_combo, comboNames.joinToString(comboAnd)) +
+            " " +
+            service.getString(com.google.android.accessibility.talkback.R.string.nika_help_tap1, help.actionLabel(service, comboAct)),
+        )
+        return true
+      }      help.touch(service)
       val text = StringBuilder()
       if (helpPressed.size > 1) {
         val names = helpPressed.map { help.keyName(service, it) }
@@ -284,6 +393,7 @@ class NikaKeyActions(private val service: TalkBackService) {
   fun onKeyEvent(event: KeyEvent, inEditField: Boolean): Boolean {
     val prefs = SharedPreferencesUtils.getSharedPreferences(service)
     val note = StringBuilder()
+    if (comboPreHandle(event, prefs, inEditField)) return true
     if (helpPreHandle(event, prefs)) return true
     if (event.keyCode == KeyEvent.KEYCODE_VOLUME_UP || event.keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
       lastVolumeKey = android.os.SystemClock.uptimeMillis()

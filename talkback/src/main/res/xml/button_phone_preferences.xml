@@ -37,6 +37,11 @@
         android:summary="%s"
         android:entries="@array/nika_keys_debounce_entries"
         android:entryValues="@array/nika_keys_debounce_values" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+        android:fragment="com.google.android.accessibility.talkback.preference.base.ComboKeysFragment"
+        android:key="pref_nika_combo_keys"
+        android:summary="@string/nika_combo_summary"
+        android:title="@string/nika_combo_title" />
   <com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory
         android:key="nika_keys_cat_d0"
         android:title="@string/nika_key_d0">

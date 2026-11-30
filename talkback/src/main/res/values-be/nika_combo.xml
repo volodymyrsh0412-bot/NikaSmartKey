@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_combo_title">Дзве кнопкі разам</string>
+    <string name="nika_combo_summary">Пары стрэлак і лічбаў, націснутых разам. Для кожнай пары адно дзеянне.</string>
+    <string name="nika_combo_note">Не ўсе тэлефоны адрозніваюць некаторыя пары кнопак, націснутых адначасова. Калі пара не спрацоўвае, вазьміце іншую.</string>
+    <string name="nika_combo_up_down">Стрэлка ўверх + Лічба own</string>
+    <string name="nika_combo_left_right">Стрэлка ўлева + Стрэлка ўправа</string>
+    <string name="nika_combo_up_left">Стрэлка ўверх + Стрэлка ўлева</string>
+    <string name="nika_combo_up_right">Стрэлка ўверх + Стрэлка ўправа</string>
+    <string name="nika_combo_down_left">Лічба own + Стрэлка ўлева</string>
+    <string name="nika_combo_down_right">Лічба own + Стрэлка ўправа</string>
+    <string name="nika_combo_up_d1">Стрэлка ўверх + Лічба 1</string>
+    <string name="nika_combo_up_d2">Стрэлка ўверх + Лічба 2</string>
+    <string name="nika_combo_down_d1">Лічба own + Лічба 1</string>
+    <string name="nika_combo_down_d2">Лічба own + Лічба 2</string>
+    <string name="nika_combo_left_d1">Стрэлка ўлева + Лічба 1</string>
+    <string name="nika_combo_left_d2">Стрэлка ўлева + Лічба 2</string>
+    <string name="nika_combo_right_d1">Стрэлка ўправа + Лічба 1</string>
+    <string name="nika_combo_right_d2">Стрэлка ўправа + Лічба 2</string>
+    <string name="nika_combo_d1_d2">Лічба 1 + Лічба 2</string>
+    <string name="nika_combo_d2_d3">Лічба 2 + Лічба 3</string>
+    <string name="nika_combo_d1_d3">Лічба 1 + Лічба 3</string>
+    <string name="nika_combo_d4_d5">Лічба 4 + Лічба 5</string>
+    <string name="nika_combo_d5_d6">Лічба 5 + Лічба 6</string>
+    <string name="nika_combo_d4_d6">Лічба 4 + Лічба 6</string>
+</resources>

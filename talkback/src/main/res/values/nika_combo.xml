@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_combo_title">Two keys together</string>
+    <string name="nika_combo_summary">Pairs of arrows and digits pressed together. Each pair has one action.</string>
+    <string name="nika_combo_note">Not all phones can tell some pairs of keys pressed at the same time. If a pair does not work, use another one.</string>
+    <string name="nika_combo_up_down">Up arrow + Digit own</string>
+    <string name="nika_combo_left_right">Left arrow + Right arrow</string>
+    <string name="nika_combo_up_left">Up arrow + Left arrow</string>
+    <string name="nika_combo_up_right">Up arrow + Right arrow</string>
+    <string name="nika_combo_down_left">Digit own + Left arrow</string>
+    <string name="nika_combo_down_right">Digit own + Right arrow</string>
+    <string name="nika_combo_up_d1">Up arrow + Digit 1</string>
+    <string name="nika_combo_up_d2">Up arrow + Digit 2</string>
+    <string name="nika_combo_down_d1">Digit own + Digit 1</string>
+    <string name="nika_combo_down_d2">Digit own + Digit 2</string>
+    <string name="nika_combo_left_d1">Left arrow + Digit 1</string>
+    <string name="nika_combo_left_d2">Left arrow + Digit 2</string>
+    <string name="nika_combo_right_d1">Right arrow + Digit 1</string>
+    <string name="nika_combo_right_d2">Right arrow + Digit 2</string>
+    <string name="nika_combo_d1_d2">Digit 1 + Digit 2</string>
+    <string name="nika_combo_d2_d3">Digit 2 + Digit 3</string>
+    <string name="nika_combo_d1_d3">Digit 1 + Digit 3</string>
+    <string name="nika_combo_d4_d5">Digit 4 + Digit 5</string>
+    <string name="nika_combo_d5_d6">Digit 5 + Digit 6</string>
+    <string name="nika_combo_d4_d6">Digit 4 + Digit 6</string>
+</resources>

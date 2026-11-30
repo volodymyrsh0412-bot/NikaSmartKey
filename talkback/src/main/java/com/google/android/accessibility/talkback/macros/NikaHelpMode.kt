@@ -85,6 +85,11 @@ object NikaHelpMode {
       android.view.KeyEvent.KEYCODE_VOLUME_DOWN -> service.getString(R.string.nika_help_key_vol_down)
       android.view.KeyEvent.KEYCODE_STAR -> service.getString(R.string.nika_help_key_star)
       android.view.KeyEvent.KEYCODE_POUND -> service.getString(R.string.nika_help_key_pound)
+      android.view.KeyEvent.KEYCODE_DPAD_UP -> service.getString(R.string.nika_help_key_up)
+      android.view.KeyEvent.KEYCODE_DPAD_DOWN -> service.getString(R.string.nika_help_key_down)
+      android.view.KeyEvent.KEYCODE_DPAD_LEFT -> service.getString(R.string.nika_help_key_left)
+      android.view.KeyEvent.KEYCODE_DPAD_RIGHT -> service.getString(R.string.nika_help_key_right)
+      android.view.KeyEvent.KEYCODE_DPAD_CENTER -> service.getString(R.string.nika_help_key_center)
       else ->
         android.view.KeyEvent.keyCodeToString(code).removePrefix("KEYCODE_").replace('_', ' ').lowercase()
     }
