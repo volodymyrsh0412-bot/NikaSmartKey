@@ -371,7 +371,8 @@ class NikaKeyActions(private val service: TalkBackService) {
             service.getString(com.google.android.accessibility.talkback.R.string.nika_help_tap1, help.actionLabel(service, comboAct)),
         )
         return true
-      }      help.touch(service)
+      }
+      help.touch(service)
       val text = StringBuilder()
       if (helpPressed.size > 1) {
         val names = helpPressed.map { help.keyName(service, it) }
