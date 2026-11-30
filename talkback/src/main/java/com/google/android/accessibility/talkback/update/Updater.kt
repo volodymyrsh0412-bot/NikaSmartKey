@@ -310,7 +310,7 @@ object Updater {
       return
     }
     installing = true
-    com.google.android.accessibility.talkback.nikafocus.NikaUpdateFeedback.start(appContext) { installing } // nika-feedback
+    com.google.android.accessibility.talkback.nikafocus.NikaUpdateFeedback.start(appContext) { installing } // nika-feedback nika-wait
     val wifi = if (FormFactorUtils.isAndroidWear()) downloadNetwork(appContext) else null
     if (wifi == null) {
       downloadAndInstall(appContext, downloadUrl, network = null)
@@ -579,6 +579,7 @@ object Updater {
       }
     mainHandler.postDelayed(step, 2500L)
   }
+
 
   private fun toast(context: Context, @StringRes message: Int, duration: Int = Toast.LENGTH_SHORT) {
     Toast.makeText(context, message, duration).show()
