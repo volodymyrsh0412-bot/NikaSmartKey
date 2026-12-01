@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_ka_autostart">Autostart: zezwól Nice uruchamiać się z telefonem</string>
+    <string name="nika_ka_autostart_summary">Otworzy stronę autostartu telefonu. Jeśli jej nie ma, otworzą się ustawienia aplikacji.</string>
+</resources>

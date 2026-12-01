@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_ka_autostart">Автозапуск: дозволити Ніці вмикатися разом з телефоном</string>
+    <string name="nika_ka_autostart_summary">Відкриє сторінку автозапуску вашого телефона. Якщо такої сторінки немає, відкриються налаштування програми.</string>
+</resources>

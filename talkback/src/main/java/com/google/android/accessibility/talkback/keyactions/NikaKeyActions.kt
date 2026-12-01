@@ -303,7 +303,7 @@ class NikaKeyActions(private val service: TalkBackService) {
       comboDownAt[code] = now
       if (helpOn()) return false
       if (!prefs.getBoolean(PREF_ENABLED, true)) return false
-      if (inEditField && prefs.getBoolean(PREF_SKIP_EDIT, true)) return false
+      if ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || (inEditField && prefs.getBoolean(PREF_SKIP_EDIT, true)))) return false
       for (other in others) {
         val slot = comboSlotOf(other, code) ?: continue
         val action = comboAction(prefs, slot)
@@ -400,6 +400,19 @@ class NikaKeyActions(private val service: TalkBackService) {
       lastVolumeKey = android.os.SystemClock.uptimeMillis()
     }
     val used = handle(event, inEditField, prefs, note)
+    // nika-keylog
+    if (
+      event.action == KeyEvent.ACTION_DOWN &&
+        event.repeatCount == 0 &&
+        event.keyCode != KeyEvent.KEYCODE_VOLUME_UP &&
+        event.keyCode != KeyEvent.KEYCODE_VOLUME_DOWN &&
+        (used || note.contains("text field"))
+    ) {
+      com.google.android.accessibility.utils.NikaDiag.log(
+        "key",
+        KeyEvent.keyCodeToString(event.keyCode) + ", text field: " + inEditField + ", keyboard typing: " + com.google.android.accessibility.talkback.macros.NikaT9Ime.typing + ", " + (if (used) "used" else "passed on") + " (" + note + ")",
+      )
+    }
     if (
       event.action == KeyEvent.ACTION_DOWN &&
         event.repeatCount == 0 &&
@@ -457,7 +470,7 @@ class NikaKeyActions(private val service: TalkBackService) {
       return false
     }
     if (!isVolume) {
-      if (inEditField && prefs.getBoolean(PREF_SKIP_EDIT, true)) {
+      if ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || (inEditField && prefs.getBoolean(PREF_SKIP_EDIT, true)))) {
         note.append(", text field")
         return false
       }

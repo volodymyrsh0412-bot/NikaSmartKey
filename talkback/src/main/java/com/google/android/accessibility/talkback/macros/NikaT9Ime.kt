@@ -20,6 +20,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.view.KeyEvent
+import android.view.inputmethod.EditorInfo
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.utils.NikaDiag
@@ -48,7 +49,13 @@ class NikaT9Ime : InputMethodService() {
 
   override fun onEvaluateFullscreenMode(): Boolean = false
 
+  override fun onStartInput(attribute: EditorInfo?, restarting: Boolean) {
+    super.onStartInput(attribute, restarting)
+    typing = attribute != null && (attribute.inputType and android.text.InputType.TYPE_MASK_CLASS) != 0
+  }
+
   override fun onFinishInput() {
+    typing = false
     finish()
     super.onFinishInput()
   }
@@ -174,6 +181,9 @@ class NikaT9Ime : InputMethodService() {
   }
 
   companion object {
+    /** True while a text field is being edited with this keyboard: the keys are only keys of the keyboard then. */
+    @Volatile @JvmStatic var typing = false
+
     private val UK = listOf("абвгґ", "дежєз", "иіїйк", "лмноп", "рстуф", "хцчшщ", "ьюя", "")
     private val EN = listOf("abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz")
   }

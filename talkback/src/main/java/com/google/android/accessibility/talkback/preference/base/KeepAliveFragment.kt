@@ -45,6 +45,12 @@ class KeepAliveFragment : NikaKeysBaseFragment(R.xml.nika_list_preferences) {
 
   override fun onResume() {
     super.onResume()
+    if (android.os.Build.VERSION.SDK_INT >= 33 &&
+      requireContext().checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) !=
+        android.content.pm.PackageManager.PERMISSION_GRANTED
+    ) {
+      requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 49)
+    }
     rebuild()
   }
 
@@ -91,6 +97,9 @@ class KeepAliveFragment : NikaKeysBaseFragment(R.xml.nika_list_preferences) {
 
     row(group, getString(R.string.nika_ka_battery), getString(R.string.nika_ka_battery_summary)) {
       open(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+    }
+    row(group, getString(R.string.nika_ka_autostart), getString(R.string.nika_ka_autostart_summary)) {
+      if (!NikaAutostart.open(ctx)) Toast.makeText(context, R.string.nika_ka_cannot_open, Toast.LENGTH_LONG).show()
     }
     row(group, getString(R.string.nika_ka_notif), getString(R.string.nika_ka_notif_summary)) {
       open(

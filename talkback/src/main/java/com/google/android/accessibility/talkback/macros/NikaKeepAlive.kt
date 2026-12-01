@@ -36,7 +36,7 @@ object NikaKeepAlive {
   private const val CHANNEL = "nika_keepalive"
 
   fun enabled(service: Service): Boolean =
-    SharedPreferencesUtils.getSharedPreferences(service).getBoolean(PREF, false)
+    SharedPreferencesUtils.getSharedPreferences(service).getBoolean(PREF, true)
 
   /** Starts or stops the notification as the setting says, and starts the voice trigger. */
   @JvmStatic
