@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="nika_act_help">Help mode: press keys to hear what is assigned</string>
+    <string name="nika_act_help">Gesture help: press keys to hear what is assigned</string>
     <string name="nika_help_on">Help mode is on. Press a key or two keys together to hear what is assigned. To leave, press the same key or pair of keys that switched it on.</string>
     <string name="nika_help_off">Help mode is off.</string>
     <string name="nika_help_unassigned">%1$s: nothing is assigned.</string>

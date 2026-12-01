@@ -8,4 +8,6 @@
     <string name="nika_t9_cap2">All capitals</string>
     <string name="nika_t9_cap0">Small letters</string>
     <string name="nika_t9_space">Space</string>
+    <string name="nika_t9_field">Edit field</string>
+    <string name="nika_t9_newline">New line</string>
 </resources>

@@ -8,4 +8,6 @@
     <string name="nika_t9_cap2">Усі великі</string>
     <string name="nika_t9_cap0">Малі букви</string>
     <string name="nika_t9_space">Пробіл</string>
+    <string name="nika_t9_field">Поле редагування</string>
+    <string name="nika_t9_newline">Новий рядок</string>
 </resources>

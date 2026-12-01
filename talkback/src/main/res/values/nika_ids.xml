@@ -4,4 +4,5 @@
     <item name="nika_gv_start" type="id" />
     <item name="nika_gv_end" type="id" />
     <item name="nika_link_item" type="id" />
+    <item name="nika_help_item" type="id" />
 </resources>

@@ -8,4 +8,6 @@
     <string name="nika_t9_cap2">Все заглавные</string>
     <string name="nika_t9_cap0">Строчные буквы</string>
     <string name="nika_t9_space">Пробел</string>
+    <string name="nika_t9_field">Поле ввода</string>
+    <string name="nika_t9_newline">Новая строка</string>
 </resources>

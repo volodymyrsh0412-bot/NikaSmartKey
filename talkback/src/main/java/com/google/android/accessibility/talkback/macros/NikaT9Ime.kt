@@ -32,7 +32,7 @@ import com.google.android.accessibility.utils.output.SpeechController
  * Nika SmartKey: a keyboard without any screen. The letters are typed with the number buttons of the phone,
  * as on old phones: press "2" once for the first letter, again and again for the next ones.
  * Star changes the language (Ukrainian, English, digits). Pound changes the size of the letters.
- * A long press of pound is left to the phone.
+ * One short press of pound changes the size of the letters, two quick ones give a new line.
  */
 class NikaT9Ime : InputMethodService() {
   private val handler = Handler(Looper.getMainLooper())
@@ -44,6 +44,8 @@ class NikaT9Ime : InputMethodService() {
   private var tap = 0
   private var lastTime = 0L
   private var composing = false
+  private var poundTime = 0L
+  private var shiftBefore = 0
 
   override fun onEvaluateInputViewShown(): Boolean = false
 
@@ -52,6 +54,14 @@ class NikaT9Ime : InputMethodService() {
   override fun onStartInput(attribute: EditorInfo?, restarting: Boolean) {
     super.onStartInput(attribute, restarting)
     typing = attribute != null && (attribute.inputType and android.text.InputType.TYPE_MASK_CLASS) != 0
+    if (typing && !restarting && attribute != null) {
+      try {
+        val hint = attribute.hintText?.toString().orEmpty()
+        speak(getString(R.string.nika_t9_field) + if (hint.isNotEmpty()) ". " + hint else "", false)
+      } catch (e: RuntimeException) {
+        // skip
+      }
+    }
   }
 
   override fun onFinishInput() {
@@ -101,7 +111,22 @@ class NikaT9Ime : InputMethodService() {
     val d = digitOf(keyCode)
     if (d >= 0 || keyCode == KeyEvent.KEYCODE_STAR) return true
     if (keyCode == KeyEvent.KEYCODE_POUND) {
-      if (event.eventTime - event.downTime < 450L) toggleShift()
+      if (event.eventTime - event.downTime < 450L) {
+        val now = SystemClock.uptimeMillis()
+        if (poundTime != 0L && now - poundTime < 450L) {
+          // The second quick press: the size of the letters stays as it was, a new line is typed.
+          poundTime = 0L
+          shift = shiftBefore
+          finish()
+          currentInputConnection?.sendKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_ENTER))
+          currentInputConnection?.sendKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_ENTER))
+          speak(getString(R.string.nika_t9_newline))
+        } else {
+          shiftBefore = shift
+          poundTime = now
+          toggleShift()
+        }
+      }
       return true
     }
     return super.onKeyUp(keyCode, event)
@@ -164,13 +189,13 @@ class NikaT9Ime : InputMethodService() {
     speak(getString(when (shift) { 1 -> R.string.nika_t9_cap1; 2 -> R.string.nika_t9_cap2; else -> R.string.nika_t9_cap0 }))
   }
 
-  private fun speak(text: String) {
+  private fun speak(text: String, flush: Boolean = true) {
     try {
       TalkBackService.getInstance()
         ?.speechController
         ?.speak(
           text,
-          SpeechController.QUEUE_MODE_FLUSH_ALL,
+          if (flush) SpeechController.QUEUE_MODE_FLUSH_ALL else SpeechController.QUEUE_MODE_QUEUE,
           FeedbackItem.FLAG_NO_HISTORY or FeedbackItem.FLAG_FORCE_FEEDBACK_ALL,
           null,
           Performance.EVENT_ID_UNTRACKED,
@@ -184,7 +209,7 @@ class NikaT9Ime : InputMethodService() {
     /** True while a text field is being edited with this keyboard: the keys are only keys of the keyboard then. */
     @Volatile @JvmStatic var typing = false
 
-    private val UK = listOf("абвгґ", "дежєз", "иіїйк", "лмноп", "рстуф", "хцчшщ", "ьюя", "")
+    private val UK = listOf("абвгґ", "дежєз", "иіїйк", "лмно", "прст", "уфхц", "чшщю", "яь")
     private val EN = listOf("abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz")
   }
 }

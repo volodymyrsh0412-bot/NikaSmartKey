@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="nika_act_help">Tryb pomocy: naciśnij klawisze, aby usłyszeć przypisanie</string>
+    <string name="nika_act_help">Pomoc do gestów: naciśnij klawisze, aby usłyszeć przypisanie</string>
     <string name="nika_help_on">Tryb pomocy włączony. Naciskaj klawisz lub dwa klawisze razem, a powiem, co jest przypisane. Aby wyjść, naciśnij ten sam klawisz lub parę klawiszy, którą włączono tryb.</string>
     <string name="nika_help_off">Tryb pomocy wyłączony.</string>
     <string name="nika_help_unassigned">%1$s: nic nie przypisano.</string>
