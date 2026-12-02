@@ -28,6 +28,9 @@ public final class NikaLicenseReminder {
             @Override
             public void run() {
                 try {
+                    if (NikaLicense.warnDue(service)) {
+                        say(service, NikaLicense.spokenWarning(service), SpeechController.QUEUE_MODE_QUEUE);
+                    }
                     if (NikaLicense.reminderDue(service)) {
                         say(service, NikaLicense.spokenReminder(service), SpeechController.QUEUE_MODE_QUEUE);
                         NikaLicense.notifyExpired(service, NikaLicenseActivity.class);

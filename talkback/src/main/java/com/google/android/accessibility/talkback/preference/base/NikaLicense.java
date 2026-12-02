@@ -209,6 +209,8 @@ public final class NikaLicense {
         {"key_over", "This key has already ended.", "Строк цього ключа вже минув.", "Срок этого ключа уже прошёл.", "Тэрмін гэтага ключа ўжо мінуў.", "Ten klucz już wygasł."},
         {"copied", "The code is copied", "Код скопійовано", "Код скопирован", "Код скапіраваны", "Kod skopiowany"},
         {"share", "The code of activation (%s): %s", "Код активації (%s): %s", "Код активации (%s): %s", "Код актывацыі (%s): %s", "Kod aktywacji (%s): %s"},
+        {"lost", "Will be off: translator, text recognition, voice input, voice commands, macros, the clock and reminders, and typing on the Nika keyboard (the arrows keep working).", "Буде вимкнено: переклад, розпізнавання тексту, голосовий ввід, голосові команди, макроси, годинник і нагадування, а також набір на клавіатурі Ніка (стрілки працюватимуть).", "Будет отключено: перевод, распознавание текста, голосовой ввод, голосовые команды, макросы, часы и напоминания, а также набор на клавиатуре Ника (стрелки будут работать).", "Будзе адключана: пераклад, распазнаванне тэксту, галасавы ўвод, галасавыя каманды, макрасы, гадзіннік і напамінкі, а таксама набор на клавіятуры Ніка (стрэлкі будуць працаваць).", "Zostanie wyłączone: tłumacz, rozpoznawanie tekstu, wprowadzanie głosowe, polecenia głosowe, makra, zegar i przypomnienia oraz pisanie na klawiaturze Nika (strzałki nadal działają)."},
+        {"warn", "The trial period ends in %d days. %s", "Пробний період закінчиться через днів: %d. %s", "Пробный период закончится через дней: %d. %s", "Пробны перыяд скончыцца праз дзён: %d. %s", "Okres próbny kończy się za dni: %d. %s"},
         {"blocked", "The function is off: an activation key is needed", "Функція вимкнена: потрібен ключ активації", "Функция отключена: нужен ключ активации", "Функцыя адключана: патрэбны ключ актывацыі", "Funkcja wyłączona: potrzebny klucz aktywacji"},
         {"empty", "Paste or type the key first.", "Спочатку вставте або введіть ключ.", "Сначала вставьте или введите ключ.", "Спачатку ўстаўце або ўвядзіце ключ.", "Najpierw wklej lub wpisz klucz."},
     };
@@ -241,7 +243,23 @@ public final class NikaLicense {
 
     /** The text that is spoken when the period is over. */
     public static String spokenReminder(Context c) {
-        return t(c, "expired") + " " + String.format(t(c, "contact"), EMAIL, TELEGRAM);
+        return t(c, "expired") + " " + t(c, "lost") + " " + String.format(t(c, "contact"), EMAIL, TELEGRAM);
+    }
+
+    /** True once in 6 hours in the last 3 days of the trial: it is time to say what will be off. */
+    public static synchronized boolean warnDue(Context c) {
+        State s = state(c);
+        if (s.kind != TRIAL || s.daysLeft > 3) return false;
+        long t = now(c);
+        SharedPreferences p = prefs(c);
+        long last = p.getLong("warn", 0L);
+        if (last != 0L && t - last < 6L * 3600000L && t >= last) return false;
+        p.edit().putLong("warn", t).apply();
+        return true;
+    }
+
+    public static String spokenWarning(Context c) {
+        return String.format(t(c, "warn"), state(c).daysLeft, t(c, "lost")) + " " + String.format(t(c, "contact"), EMAIL, TELEGRAM);
     }
 
     public static String errorText(Context c, int status) {

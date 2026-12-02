@@ -80,6 +80,17 @@ class NikaT9Ime : InputMethodService() {
   override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
     val ic = currentInputConnection ?: return super.onKeyDown(keyCode, event)
     NikaDiag.log("t9", "key down " + keyCode + " repeat " + event.repeatCount)
+    if (!com.google.android.accessibility.talkback.preference.base.NikaLicense.allowed(this)) {
+      // The trial is over: the keys of the arrows work as they did, but nothing is typed until the activation.
+      val typing = digitOf(keyCode) >= 0 || keyCode == KeyEvent.KEYCODE_STAR || keyCode == KeyEvent.KEYCODE_POUND || keyCode == KeyEvent.KEYCODE_DEL
+      if (typing) {
+        if (event.repeatCount == 0) {
+          speak(com.google.android.accessibility.talkback.preference.base.NikaLicense.t(this, "blocked"))
+        }
+        return true
+      }
+      return super.onKeyDown(keyCode, event)
+    }
     val d = digitOf(keyCode)
     if (d >= 0) {
       if (event.repeatCount == 0) press(d)
