@@ -70,6 +70,7 @@ object NikaOcr {
 
   @JvmStatic
   fun perform(service: TalkBackService, value: String): Boolean {
+    if (com.google.android.accessibility.talkback.preference.base.NikaLicenseReminder.deny(service)) return true // nika-lic
     if (busy) return true
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
       say(service, service.getString(R.string.nika_ocr_noapi))

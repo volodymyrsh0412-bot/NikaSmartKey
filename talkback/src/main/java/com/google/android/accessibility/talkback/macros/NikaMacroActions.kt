@@ -83,6 +83,7 @@ object NikaMacroActions {
 
   @JvmStatic
   fun perform(service: TalkBackService, value: String): Boolean {
+    if ((value.startsWith(PREFIX) || value == REC_CLICK || value == REC_HOLD || NikaVoiceCmds.isCmdAction(value)) && com.google.android.accessibility.talkback.preference.base.NikaLicenseReminder.deny(service)) return true // nika-lic-1
     try {
       when {
         value == REC_CLICK -> recordFocused(service, NikaMacros.CLICK)
@@ -150,6 +151,7 @@ object NikaMacroActions {
   @JvmStatic
   fun runNow(id: String) {
     val service = TalkBackService.getInstance() ?: return
+    if (com.google.android.accessibility.talkback.preference.base.NikaLicenseReminder.deny(service)) return // nika-lic-2
     start(service, id)
   }
 

@@ -47,6 +47,7 @@ object NikaDictation {
 
   @JvmStatic
   fun perform(service: TalkBackService): Boolean {
+    if (com.google.android.accessibility.talkback.preference.base.NikaLicenseReminder.deny(service)) return true // nika-lic
     try {
       if (listening) {
         stop()

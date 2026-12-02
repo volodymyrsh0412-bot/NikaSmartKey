@@ -242,6 +242,7 @@ class NikaClock private constructor(private val service: TalkBackService) {
   private fun onClockAlarm() = fireClock()
 
   private fun fireClock() {
+    if (!com.google.android.accessibility.talkback.preference.base.NikaLicense.allowed(service)) return // nika-lic
     val target = clockTarget
     if (target == 0L) return
     val now = System.currentTimeMillis()

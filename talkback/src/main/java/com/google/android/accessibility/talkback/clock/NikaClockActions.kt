@@ -49,6 +49,7 @@ object NikaClockActions {
   /** Runs the action. Returns false when it is not one of these. */
   @JvmStatic
   fun perform(service: TalkBackService, value: String): Boolean {
+    if (com.google.android.accessibility.talkback.preference.base.NikaLicenseReminder.deny(service)) return true // nika-lic
     val clock = NikaClock.get(service)
     clock.start()
     when (value) {

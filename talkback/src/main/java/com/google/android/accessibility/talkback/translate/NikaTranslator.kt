@@ -293,6 +293,7 @@ class NikaTranslator private constructor(private val service: TalkBackService) {
     LANGUAGES[code] ?: Locale.forLanguageTag(code).getDisplayLanguage(Locale.ENGLISH).ifEmpty { code }
 
   fun translate(text: String, code: String): String {
+    if (!com.google.android.accessibility.talkback.preference.base.NikaLicense.allowed(service)) throw Failure(com.google.android.accessibility.talkback.preference.base.NikaLicense.t(service, "blocked")) // nika-lic
     val language = languageName(code)
     val mode = str("nika_tr_mode", "auto")
     val provider = str("nika_tr_provider", "gemini")

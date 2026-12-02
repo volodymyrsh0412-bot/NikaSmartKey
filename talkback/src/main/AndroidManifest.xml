@@ -549,5 +549,9 @@
             android:name="com.google.android.accessibility.talkback.preference.base.NikaKeyboardActivity"
             android:exported="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+            <activity
+            android:name="com.google.android.accessibility.talkback.preference.base.NikaLicenseActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.DeviceDefault" />
     </application>
 </manifest>

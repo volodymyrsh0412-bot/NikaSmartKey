@@ -373,6 +373,7 @@ object NikaVoiceCmds {
   /** Says hello with the name, then a beep, then listens once and runs the command that was said. */
   @JvmStatic
   fun listen(service: TalkBackService) {
+    if (com.google.android.accessibility.talkback.preference.base.NikaLicenseReminder.deny(service)) return // nika-lic
     handler.post {
       if (busy) return@post
       busy = true

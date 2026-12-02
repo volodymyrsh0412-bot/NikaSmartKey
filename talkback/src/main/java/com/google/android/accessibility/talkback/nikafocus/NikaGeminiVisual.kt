@@ -75,6 +75,7 @@ object NikaGeminiVisual {
 
   @JvmStatic
   fun perform(service: TalkBackService, value: String): Boolean {
+    if (com.google.android.accessibility.talkback.preference.base.NikaLicenseReminder.deny(service)) return true // nika-lic
     run++
     val token = run
     try {
