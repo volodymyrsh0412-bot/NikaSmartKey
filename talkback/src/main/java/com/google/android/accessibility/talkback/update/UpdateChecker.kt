@@ -56,7 +56,7 @@ data class UpdateInfo(
  */
 object UpdateChecker {
   private const val TAG = "UpdateChecker"
-  private const val RELEASES_URL = "https://api.github.com/repos/volodymyrsh0412-bot/NikaSmartKey/releases/tags/"
+  private const val RELEASES_URL = "https://api.github.com/repos/volodymyrsh0412-bot/NikaSmartKey-releases/releases/tags/"
 
   /** The pre-release for the old app ID com.android.talkback. */
   const val OLD_CHANNEL = "latest"
