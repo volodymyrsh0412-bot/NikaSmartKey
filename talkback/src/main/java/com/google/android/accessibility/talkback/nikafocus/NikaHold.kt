@@ -38,9 +38,9 @@ object NikaHold {
   private val check = Runnable {
     if (touching && !moved && !NikaSilence.hold) {
       NikaSilence.hold = true
-      NikaDiag.log("hold", "the finger is held: the speech is off until it is lifted")
+      NikaDiag.log("hold", "the finger is held: the speech and the moving of the focus are off until it is lifted")
       handler.removeCallbacks(force)
-      handler.postDelayed(force, 600000L)
+      handler.postDelayed(force, 180000L)
       try {
         service?.speechController?.interrupt(false)
       } catch (e: RuntimeException) {
@@ -62,6 +62,15 @@ object NikaHold {
       NikaSilence.hold = false
       handler.removeCallbacks(force)
       NikaDiag.log("hold", "the finger is lifted: the speech is on")
+    }
+  }
+
+  /** A gesture of the screen reader (a swipe, a tap with fingers) is done: this touch is not a held finger. */
+  @JvmStatic
+  fun gesture() {
+    if (!NikaSilence.hold) {
+      moved = true
+      handler.removeCallbacks(check)
     }
   }
 
