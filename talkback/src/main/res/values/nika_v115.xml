@@ -46,4 +46,11 @@
         <item>Ukrainian, Russian, Belarusian</item>
         <item>Ukrainian, Russian, Polish</item>
     </string-array>
+    <string name="nika_ca_duck_title">Lower the ringtone while announcing</string>
+    <string-array name="nika_ca_duck_entries">
+        <item>Do not lower</item>
+        <item>To 50 %</item>
+        <item>To 30 %</item>
+        <item>To 15 %</item>
+    </string-array>
 </resources>

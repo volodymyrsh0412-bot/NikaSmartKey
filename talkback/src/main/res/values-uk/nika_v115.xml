@@ -46,4 +46,11 @@
         <item>Українська, російська, білоруська</item>
         <item>Українська, російська, польська</item>
     </string-array>
+    <string name="nika_ca_duck_title">Знижувати гучність дзвінка під час озвучення</string>
+    <string-array name="nika_ca_duck_entries">
+        <item>Не знижувати</item>
+        <item>До 50 %</item>
+        <item>До 30 %</item>
+        <item>До 15 %</item>
+    </string-array>
 </resources>

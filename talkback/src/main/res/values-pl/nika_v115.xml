@@ -46,4 +46,11 @@
         <item>Ukraiński, rosyjski, polski</item>
         <item>Ukraiński, rosyjski, polski</item>
     </string-array>
+    <string name="nika_ca_duck_title">Zmniejsz głośność dzwonka podczas komunikatu</string>
+    <string-array name="nika_ca_duck_entries">
+        <item>Nie zmniejszaj</item>
+        <item>Do 50 %</item>
+        <item>Do 30 %</item>
+        <item>Do 15 %</item>
+    </string-array>
 </resources>
