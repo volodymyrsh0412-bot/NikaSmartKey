@@ -553,5 +553,17 @@
             android:name="com.google.android.accessibility.talkback.preference.base.NikaLicenseActivity"
             android:exported="false"
             android:theme="@android:style/Theme.DeviceDefault" />
+        <receiver
+            android:name="com.google.android.accessibility.talkback.macros.NikaSelfEnableReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="com.google.android.accessibility.talkback.macros.NikaSelfEnableJob"
+            android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
     </application>
 </manifest>
