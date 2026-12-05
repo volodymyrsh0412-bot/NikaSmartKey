@@ -38,6 +38,7 @@ object NikaMacroActions {
   const val REC_CLICK = "nika_macro_rec_click"
   const val REC_STOP = "nika_macro_rec_stop"
   const val REC_HOLD = "nika_macro_rec_hold"
+  const val HOLD_FOCUS = NikaHoldFocus.ACTION
   const val HELP = "nika_help_mode"
 
   class Fixed(val value: String, @StringRes val labelRes: Int)
@@ -49,6 +50,7 @@ object NikaMacroActions {
       Fixed(REC_HOLD, R.string.nika_act_mac_rec_hold),
       Fixed(REC_STOP, R.string.nika_act_mac_stop),
       Fixed(HELP, R.string.nika_act_help),
+      Fixed(HOLD_FOCUS, R.string.nika_act_hold_focus),
     )
 
   @JvmField
@@ -95,6 +97,7 @@ object NikaMacroActions {
         value == HELP -> NikaHelpMode.toggle(service)
         value == NikaCallActions.ACTION -> NikaCallActions.perform(service)
         value == NikaCallActions.DECLINE || value == NikaCallActions.QUICK -> NikaCallActions.run(service, value)
+        value == HOLD_FOCUS -> NikaHoldFocus.toggle(service)
         NikaVoiceCmds.isCmdAction(value) -> NikaVoiceCmds.performCmd(service, value)
         value.startsWith(PREFIX) -> start(service, value.removePrefix(PREFIX))
         else -> return false
