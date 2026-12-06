@@ -22,6 +22,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.PixelFormat
+import android.graphics.Region
+import android.os.Build
 import android.media.AudioManager
 import android.media.ToneGenerator
 import android.os.Handler
@@ -35,6 +37,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
+import com.google.android.accessibility.utils.NikaDiag
 import com.google.android.accessibility.utils.Performance
 import com.google.android.accessibility.utils.SharedPreferencesUtils
 import com.google.android.accessibility.utils.output.FeedbackItem
@@ -221,6 +224,35 @@ object NikaV129Actions {
   private var lastSignalAt = 0L
   private var lockHadExploration = false
   private var lockKeep: Runnable? = null
+  /** The lock is made by passing the touches to the lock window (Android 11 and newer): the focus keeps working. */
+  private var lockPassthrough = false
+
+  /**
+   * Version 88: Android lets the focus move only while the touch exploration is on. So it is no longer turned off under
+   * the lock: the whole screen is made a pass-through region, the touches go straight to the lock window (which eats
+   * them), and the arrows move the focus as usual.
+   */
+  private fun setPassthrough(service: TalkBackService, on: Boolean): Boolean {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return false
+    return try {
+      val region =
+        if (on) {
+          val wm = service.getSystemService(Context.WINDOW_SERVICE) as WindowManager
+          val b = wm.maximumWindowMetrics.bounds
+          Region(0, 0, maxOf(b.width(), b.height()) + 200, maxOf(b.width(), b.height()) + 200)
+        } else {
+          Region()
+        }
+      val display = android.view.Display.DEFAULT_DISPLAY
+      service.setTouchExplorationPassthroughRegion(display, region)
+      service.setGestureDetectionPassthroughRegion(display, region)
+      NikaDiag.log("touchlock", "the pass-through region is " + (if (on) "the whole screen" else "empty"))
+      true
+    } catch (e: RuntimeException) {
+      NikaDiag.log("touchlock", "the pass-through region failed: " + e)
+      false
+    }
+  }
 
   /** The touch exploration of the screen reader is off while the screen is locked, so that its gestures and the double touch do nothing. */
   private fun setExploration(service: TalkBackService, enabled: Boolean) {
@@ -239,7 +271,11 @@ object NikaV129Actions {
     }
   }
 
-  @JvmStatic fun isLocked(): Boolean = lockView != null
+  /**
+   * The own walk of the elements is needed only when the lock had to turn the touch exploration off (Android 10 and
+   * older); with the pass-through lock the screen reader moves the focus itself.
+   */
+  @JvmStatic fun isLocked(): Boolean = lockView != null && !lockPassthrough
 
   /**
    * The next or the previous element while the touch screen is locked. The own search of the
@@ -306,9 +342,10 @@ object NikaV129Actions {
         } else {
           (index - 1 + items.size) % items.size
         }
-      items[target].performAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS)
+      val ok = items[target].performAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS)
+      NikaDiag.log("touchlock", "own walk: " + (target + 1) + " of " + items.size + ", focus: " + ok)
     } catch (e: RuntimeException) {
-      // skip
+      NikaDiag.log("touchlock", "own walk failed: " + e)
     }
   }
 
@@ -370,7 +407,13 @@ object NikaV129Actions {
       lockView = null
       lockKeep?.let { handler.removeCallbacks(it) }
       lockKeep = null
-      if (lockHadExploration) setExploration(service, true)
+      if (lockPassthrough) {
+        setPassthrough(service, false)
+        lockPassthrough = false
+      } else if (lockHadExploration) {
+        setExploration(service, true)
+      }
+      NikaDiag.log("touchlock", "the touch screen is unlocked")
       say(service, service.getString(R.string.nika_touchlock_off))
       return
     }
@@ -403,14 +446,19 @@ object NikaV129Actions {
       } catch (e: RuntimeException) {
         false
       }
-    setExploration(service, false)
+    lockPassthrough = setPassthrough(service, true)
+    if (!lockPassthrough) setExploration(service, false)
+    NikaDiag.log(
+      "touchlock",
+      "the touch screen is locked, " + (if (lockPassthrough) "the touch exploration stays on" else "the touch exploration is off (old Android)"),
+    )
     handler.postDelayed({ if (lockView != null) ensureFocus(service) }, 400L)
     // The screen reader may turn the touch exploration on again: it is checked every two seconds while the screen is locked.
     val keep =
       object : Runnable {
         override fun run() {
           if (lockView == null) return
-          setExploration(service, false)
+          if (!lockPassthrough) setExploration(service, false)
           ensureFocus(service)
           handler.postDelayed(this, 2000L)
         }
