@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_act_smart_voice">Smart voice typing</string>
+    <string name="nika_sv_token_title">Smart voice typing: server token</string>
+    <string name="nika_sv_words_title">Smart voice typing: words to remove (separated by commas)</string>
+    <string name="nika_sv_token_empty">Token is not set</string>
+    <string name="nika_sv_token_set">Token is set</string>
+    <string name="nika_sv_no_mic">Give the microphone permission to Nika in the Android settings.</string>
+    <string name="nika_sv_no_recognizer">There is no speech recognition service on the device.</string>
+    <string name="nika_sv_no_token">Set the server token first: Other settings, Smart voice typing.</string>
+    <string name="nika_sv_no_field">Put the focus on a text field first.</string>
+    <string name="nika_sv_error" formatted="true">Speech recognition error: %d</string>
+    <string name="nika_sv_nothing">The recognizer did not return any text.</string>
+    <string name="nika_sv_server_error" formatted="true">The server did not answer: %s</string>
+    <string name="nika_sv_insert_fail">Could not put the text into the field.</string>
+    <string name="nika_combo_d7_d8">Digit 7 + Digit 8</string>
+    <string name="nika_combo_d8_d9">Digit 8 + Digit 9</string>
+    <string name="nika_combo_d7_d9">Digit 7 + Digit 9</string>
+</resources>

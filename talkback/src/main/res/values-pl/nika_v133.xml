@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_act_smart_voice">Inteligentne pisanie głosowe</string>
+    <string name="nika_sv_token_title">Inteligentne pisanie głosowe: token serwera</string>
+    <string name="nika_sv_words_title">Inteligentne pisanie głosowe: słowa do usunięcia (po przecinku)</string>
+    <string name="nika_sv_token_empty">Token nie jest ustawiony</string>
+    <string name="nika_sv_token_set">Token jest ustawiony</string>
+    <string name="nika_sv_no_mic">Nadaj Nice uprawnienie do mikrofonu w ustawieniach Androida.</string>
+    <string name="nika_sv_no_recognizer">Na urządzeniu nie ma usługi rozpoznawania mowy.</string>
+    <string name="nika_sv_no_token">Najpierw ustaw token serwera: Inne ustawienia, Inteligentne pisanie głosowe.</string>
+    <string name="nika_sv_no_field">Najpierw ustaw fokus na polu tekstowym.</string>
+    <string name="nika_sv_error" formatted="true">Błąd rozpoznawania mowy: %d</string>
+    <string name="nika_sv_nothing">Usługa rozpoznawania nie zwróciła tekstu.</string>
+    <string name="nika_sv_server_error" formatted="true">Serwer nie odpowiedział: %s</string>
+    <string name="nika_sv_insert_fail">Nie udało się wstawić tekstu do pola.</string>
+    <string name="nika_combo_d7_d8">Cyfra 7 + Cyfra 8</string>
+    <string name="nika_combo_d8_d9">Cyfra 8 + Cyfra 9</string>
+    <string name="nika_combo_d7_d9">Cyfra 7 + Cyfra 9</string>
+</resources>

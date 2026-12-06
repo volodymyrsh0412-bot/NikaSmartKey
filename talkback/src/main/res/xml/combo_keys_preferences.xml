@@ -1,104 +1,556 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
-  <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+  <PreferenceCategory
+        android:key="nika_combo_cat_up_down"
+        android:title="@string/nika_combo_up_down">
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
         android:defaultValue="@string/shortcut_value_unassigned"
         android:key="nika_key_k_up_down_tap1"
         android:summary="%s"
-        android:title="@string/nika_combo_up_down" />
-  <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:title="@string/nika_press_tap1" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_up_down_hold"
+        android:summary="%s"
+        android:title="@string/nika_press_hold" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_up_down_tap2"
+        android:summary="%s"
+        android:title="@string/nika_press_tap2" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_up_down_tap3"
+        android:summary="%s"
+        android:title="@string/nika_press_tap3" />
+  </PreferenceCategory>
+  <PreferenceCategory
+        android:key="nika_combo_cat_left_right"
+        android:title="@string/nika_combo_left_right">
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
         android:defaultValue="@string/shortcut_value_unassigned"
         android:key="nika_key_k_left_right_tap1"
         android:summary="%s"
-        android:title="@string/nika_combo_left_right" />
-  <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:title="@string/nika_press_tap1" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_left_right_hold"
+        android:summary="%s"
+        android:title="@string/nika_press_hold" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_left_right_tap2"
+        android:summary="%s"
+        android:title="@string/nika_press_tap2" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_left_right_tap3"
+        android:summary="%s"
+        android:title="@string/nika_press_tap3" />
+  </PreferenceCategory>
+  <PreferenceCategory
+        android:key="nika_combo_cat_up_left"
+        android:title="@string/nika_combo_up_left">
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
         android:defaultValue="@string/shortcut_value_unassigned"
         android:key="nika_key_k_up_left_tap1"
         android:summary="%s"
-        android:title="@string/nika_combo_up_left" />
-  <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:title="@string/nika_press_tap1" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_up_left_hold"
+        android:summary="%s"
+        android:title="@string/nika_press_hold" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_up_left_tap2"
+        android:summary="%s"
+        android:title="@string/nika_press_tap2" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_up_left_tap3"
+        android:summary="%s"
+        android:title="@string/nika_press_tap3" />
+  </PreferenceCategory>
+  <PreferenceCategory
+        android:key="nika_combo_cat_up_right"
+        android:title="@string/nika_combo_up_right">
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
         android:defaultValue="@string/shortcut_value_unassigned"
         android:key="nika_key_k_up_right_tap1"
         android:summary="%s"
-        android:title="@string/nika_combo_up_right" />
-  <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:title="@string/nika_press_tap1" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_up_right_hold"
+        android:summary="%s"
+        android:title="@string/nika_press_hold" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_up_right_tap2"
+        android:summary="%s"
+        android:title="@string/nika_press_tap2" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_up_right_tap3"
+        android:summary="%s"
+        android:title="@string/nika_press_tap3" />
+  </PreferenceCategory>
+  <PreferenceCategory
+        android:key="nika_combo_cat_down_left"
+        android:title="@string/nika_combo_down_left">
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
         android:defaultValue="@string/shortcut_value_unassigned"
         android:key="nika_key_k_down_left_tap1"
         android:summary="%s"
-        android:title="@string/nika_combo_down_left" />
-  <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:title="@string/nika_press_tap1" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_down_left_hold"
+        android:summary="%s"
+        android:title="@string/nika_press_hold" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_down_left_tap2"
+        android:summary="%s"
+        android:title="@string/nika_press_tap2" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_down_left_tap3"
+        android:summary="%s"
+        android:title="@string/nika_press_tap3" />
+  </PreferenceCategory>
+  <PreferenceCategory
+        android:key="nika_combo_cat_down_right"
+        android:title="@string/nika_combo_down_right">
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
         android:defaultValue="@string/shortcut_value_unassigned"
         android:key="nika_key_k_down_right_tap1"
         android:summary="%s"
-        android:title="@string/nika_combo_down_right" />
-  <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:title="@string/nika_press_tap1" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_down_right_hold"
+        android:summary="%s"
+        android:title="@string/nika_press_hold" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_down_right_tap2"
+        android:summary="%s"
+        android:title="@string/nika_press_tap2" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_down_right_tap3"
+        android:summary="%s"
+        android:title="@string/nika_press_tap3" />
+  </PreferenceCategory>
+  <PreferenceCategory
+        android:key="nika_combo_cat_up_d1"
+        android:title="@string/nika_combo_up_d1">
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
         android:defaultValue="@string/shortcut_value_unassigned"
         android:key="nika_key_k_up_d1_tap1"
         android:summary="%s"
-        android:title="@string/nika_combo_up_d1" />
-  <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:title="@string/nika_press_tap1" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_up_d1_hold"
+        android:summary="%s"
+        android:title="@string/nika_press_hold" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_up_d1_tap2"
+        android:summary="%s"
+        android:title="@string/nika_press_tap2" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_up_d1_tap3"
+        android:summary="%s"
+        android:title="@string/nika_press_tap3" />
+  </PreferenceCategory>
+  <PreferenceCategory
+        android:key="nika_combo_cat_up_d2"
+        android:title="@string/nika_combo_up_d2">
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
         android:defaultValue="@string/shortcut_value_unassigned"
         android:key="nika_key_k_up_d2_tap1"
         android:summary="%s"
-        android:title="@string/nika_combo_up_d2" />
-  <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:title="@string/nika_press_tap1" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_up_d2_hold"
+        android:summary="%s"
+        android:title="@string/nika_press_hold" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_up_d2_tap2"
+        android:summary="%s"
+        android:title="@string/nika_press_tap2" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_up_d2_tap3"
+        android:summary="%s"
+        android:title="@string/nika_press_tap3" />
+  </PreferenceCategory>
+  <PreferenceCategory
+        android:key="nika_combo_cat_down_d1"
+        android:title="@string/nika_combo_down_d1">
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
         android:defaultValue="@string/shortcut_value_unassigned"
         android:key="nika_key_k_down_d1_tap1"
         android:summary="%s"
-        android:title="@string/nika_combo_down_d1" />
-  <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:title="@string/nika_press_tap1" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_down_d1_hold"
+        android:summary="%s"
+        android:title="@string/nika_press_hold" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_down_d1_tap2"
+        android:summary="%s"
+        android:title="@string/nika_press_tap2" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_down_d1_tap3"
+        android:summary="%s"
+        android:title="@string/nika_press_tap3" />
+  </PreferenceCategory>
+  <PreferenceCategory
+        android:key="nika_combo_cat_down_d2"
+        android:title="@string/nika_combo_down_d2">
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
         android:defaultValue="@string/shortcut_value_unassigned"
         android:key="nika_key_k_down_d2_tap1"
         android:summary="%s"
-        android:title="@string/nika_combo_down_d2" />
-  <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:title="@string/nika_press_tap1" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_down_d2_hold"
+        android:summary="%s"
+        android:title="@string/nika_press_hold" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_down_d2_tap2"
+        android:summary="%s"
+        android:title="@string/nika_press_tap2" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_down_d2_tap3"
+        android:summary="%s"
+        android:title="@string/nika_press_tap3" />
+  </PreferenceCategory>
+  <PreferenceCategory
+        android:key="nika_combo_cat_left_d1"
+        android:title="@string/nika_combo_left_d1">
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
         android:defaultValue="@string/shortcut_value_unassigned"
         android:key="nika_key_k_left_d1_tap1"
         android:summary="%s"
-        android:title="@string/nika_combo_left_d1" />
-  <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:title="@string/nika_press_tap1" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_left_d1_hold"
+        android:summary="%s"
+        android:title="@string/nika_press_hold" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_left_d1_tap2"
+        android:summary="%s"
+        android:title="@string/nika_press_tap2" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_left_d1_tap3"
+        android:summary="%s"
+        android:title="@string/nika_press_tap3" />
+  </PreferenceCategory>
+  <PreferenceCategory
+        android:key="nika_combo_cat_left_d2"
+        android:title="@string/nika_combo_left_d2">
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
         android:defaultValue="@string/shortcut_value_unassigned"
         android:key="nika_key_k_left_d2_tap1"
         android:summary="%s"
-        android:title="@string/nika_combo_left_d2" />
-  <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:title="@string/nika_press_tap1" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_left_d2_hold"
+        android:summary="%s"
+        android:title="@string/nika_press_hold" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_left_d2_tap2"
+        android:summary="%s"
+        android:title="@string/nika_press_tap2" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_left_d2_tap3"
+        android:summary="%s"
+        android:title="@string/nika_press_tap3" />
+  </PreferenceCategory>
+  <PreferenceCategory
+        android:key="nika_combo_cat_right_d1"
+        android:title="@string/nika_combo_right_d1">
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
         android:defaultValue="@string/shortcut_value_unassigned"
         android:key="nika_key_k_right_d1_tap1"
         android:summary="%s"
-        android:title="@string/nika_combo_right_d1" />
-  <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:title="@string/nika_press_tap1" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_right_d1_hold"
+        android:summary="%s"
+        android:title="@string/nika_press_hold" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_right_d1_tap2"
+        android:summary="%s"
+        android:title="@string/nika_press_tap2" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_right_d1_tap3"
+        android:summary="%s"
+        android:title="@string/nika_press_tap3" />
+  </PreferenceCategory>
+  <PreferenceCategory
+        android:key="nika_combo_cat_right_d2"
+        android:title="@string/nika_combo_right_d2">
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
         android:defaultValue="@string/shortcut_value_unassigned"
         android:key="nika_key_k_right_d2_tap1"
         android:summary="%s"
-        android:title="@string/nika_combo_right_d2" />
-  <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:title="@string/nika_press_tap1" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_right_d2_hold"
+        android:summary="%s"
+        android:title="@string/nika_press_hold" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_right_d2_tap2"
+        android:summary="%s"
+        android:title="@string/nika_press_tap2" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_right_d2_tap3"
+        android:summary="%s"
+        android:title="@string/nika_press_tap3" />
+  </PreferenceCategory>
+  <PreferenceCategory
+        android:key="nika_combo_cat_d1_d2"
+        android:title="@string/nika_combo_d1_d2">
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
         android:defaultValue="@string/shortcut_value_unassigned"
         android:key="nika_key_k_d1_d2_tap1"
         android:summary="%s"
-        android:title="@string/nika_combo_d1_d2" />
-  <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:title="@string/nika_press_tap1" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d1_d2_hold"
+        android:summary="%s"
+        android:title="@string/nika_press_hold" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d1_d2_tap2"
+        android:summary="%s"
+        android:title="@string/nika_press_tap2" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d1_d2_tap3"
+        android:summary="%s"
+        android:title="@string/nika_press_tap3" />
+  </PreferenceCategory>
+  <PreferenceCategory
+        android:key="nika_combo_cat_d2_d3"
+        android:title="@string/nika_combo_d2_d3">
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
         android:defaultValue="@string/shortcut_value_unassigned"
         android:key="nika_key_k_d2_d3_tap1"
         android:summary="%s"
-        android:title="@string/nika_combo_d2_d3" />
-  <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:title="@string/nika_press_tap1" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d2_d3_hold"
+        android:summary="%s"
+        android:title="@string/nika_press_hold" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d2_d3_tap2"
+        android:summary="%s"
+        android:title="@string/nika_press_tap2" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d2_d3_tap3"
+        android:summary="%s"
+        android:title="@string/nika_press_tap3" />
+  </PreferenceCategory>
+  <PreferenceCategory
+        android:key="nika_combo_cat_d1_d3"
+        android:title="@string/nika_combo_d1_d3">
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
         android:defaultValue="@string/shortcut_value_unassigned"
         android:key="nika_key_k_d1_d3_tap1"
         android:summary="%s"
-        android:title="@string/nika_combo_d1_d3" />
-  <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:title="@string/nika_press_tap1" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d1_d3_hold"
+        android:summary="%s"
+        android:title="@string/nika_press_hold" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d1_d3_tap2"
+        android:summary="%s"
+        android:title="@string/nika_press_tap2" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d1_d3_tap3"
+        android:summary="%s"
+        android:title="@string/nika_press_tap3" />
+  </PreferenceCategory>
+  <PreferenceCategory
+        android:key="nika_combo_cat_d4_d5"
+        android:title="@string/nika_combo_d4_d5">
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
         android:defaultValue="@string/shortcut_value_unassigned"
         android:key="nika_key_k_d4_d5_tap1"
         android:summary="%s"
-        android:title="@string/nika_combo_d4_d5" />
-  <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:title="@string/nika_press_tap1" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d4_d5_hold"
+        android:summary="%s"
+        android:title="@string/nika_press_hold" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d4_d5_tap2"
+        android:summary="%s"
+        android:title="@string/nika_press_tap2" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d4_d5_tap3"
+        android:summary="%s"
+        android:title="@string/nika_press_tap3" />
+  </PreferenceCategory>
+  <PreferenceCategory
+        android:key="nika_combo_cat_d5_d6"
+        android:title="@string/nika_combo_d5_d6">
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
         android:defaultValue="@string/shortcut_value_unassigned"
         android:key="nika_key_k_d5_d6_tap1"
         android:summary="%s"
-        android:title="@string/nika_combo_d5_d6" />
-  <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:title="@string/nika_press_tap1" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d5_d6_hold"
+        android:summary="%s"
+        android:title="@string/nika_press_hold" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d5_d6_tap2"
+        android:summary="%s"
+        android:title="@string/nika_press_tap2" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d5_d6_tap3"
+        android:summary="%s"
+        android:title="@string/nika_press_tap3" />
+  </PreferenceCategory>
+  <PreferenceCategory
+        android:key="nika_combo_cat_d4_d6"
+        android:title="@string/nika_combo_d4_d6">
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
         android:defaultValue="@string/shortcut_value_unassigned"
         android:key="nika_key_k_d4_d6_tap1"
         android:summary="%s"
-        android:title="@string/nika_combo_d4_d6" />
+        android:title="@string/nika_press_tap1" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d4_d6_hold"
+        android:summary="%s"
+        android:title="@string/nika_press_hold" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d4_d6_tap2"
+        android:summary="%s"
+        android:title="@string/nika_press_tap2" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d4_d6_tap3"
+        android:summary="%s"
+        android:title="@string/nika_press_tap3" />
+  </PreferenceCategory>
+  <PreferenceCategory
+        android:key="nika_combo_cat_d7_d8"
+        android:title="@string/nika_combo_d7_d8">
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d7_d8_tap1"
+        android:summary="%s"
+        android:title="@string/nika_press_tap1" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d7_d8_hold"
+        android:summary="%s"
+        android:title="@string/nika_press_hold" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d7_d8_tap2"
+        android:summary="%s"
+        android:title="@string/nika_press_tap2" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d7_d8_tap3"
+        android:summary="%s"
+        android:title="@string/nika_press_tap3" />
+  </PreferenceCategory>
+  <PreferenceCategory
+        android:key="nika_combo_cat_d8_d9"
+        android:title="@string/nika_combo_d8_d9">
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d8_d9_tap1"
+        android:summary="%s"
+        android:title="@string/nika_press_tap1" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d8_d9_hold"
+        android:summary="%s"
+        android:title="@string/nika_press_hold" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d8_d9_tap2"
+        android:summary="%s"
+        android:title="@string/nika_press_tap2" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d8_d9_tap3"
+        android:summary="%s"
+        android:title="@string/nika_press_tap3" />
+  </PreferenceCategory>
+  <PreferenceCategory
+        android:key="nika_combo_cat_d7_d9"
+        android:title="@string/nika_combo_d7_d9">
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d7_d9_tap1"
+        android:summary="%s"
+        android:title="@string/nika_press_tap1" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d7_d9_hold"
+        android:summary="%s"
+        android:title="@string/nika_press_hold" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d7_d9_tap2"
+        android:summary="%s"
+        android:title="@string/nika_press_tap2" />
+    <com.google.android.accessibility.talkback.preference.base.GestureListPreference
+        android:defaultValue="@string/shortcut_value_unassigned"
+        android:key="nika_key_k_d7_d9_tap3"
+        android:summary="%s"
+        android:title="@string/nika_press_tap3" />
+  </PreferenceCategory>
 </PreferenceScreen>

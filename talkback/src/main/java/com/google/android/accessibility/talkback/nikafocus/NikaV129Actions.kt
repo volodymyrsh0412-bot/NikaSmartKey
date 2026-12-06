@@ -227,8 +227,11 @@ object NikaV129Actions {
       val info = service.serviceInfo ?: return
       val flag = AccessibilityServiceInfo.FLAG_REQUEST_TOUCH_EXPLORATION_MODE
       val now = (info.flags and flag) != 0
-      if (now == enabled) return
+      val keysOk = (info.flags and AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS) != 0
+      if (now == enabled && keysOk) return
       info.flags = if (enabled) info.flags or flag else info.flags and flag.inv()
+      // the keys must keep working: the filter of the key events is asked for again
+      info.flags = info.flags or AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS or AccessibilityServiceInfo.FLAG_ENABLE_ACCESSIBILITY_VOLUME
       service.serviceInfo = info
     } catch (e: RuntimeException) {
       // skip
@@ -289,7 +292,6 @@ object NikaV129Actions {
       } catch (e: RuntimeException) {
         false
       }
-    clearFocus(service)
     setExploration(service, false)
     // The screen reader may turn the touch exploration on again: it is checked every two seconds while the screen is locked.
     val keep =

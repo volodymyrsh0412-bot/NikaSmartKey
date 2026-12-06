@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_act_smart_voice">Умный голосовой ввод</string>
+    <string name="nika_sv_token_title">Умный голосовой ввод: токен сервера</string>
+    <string name="nika_sv_words_title">Умный голосовой ввод: слова для удаления (через запятую)</string>
+    <string name="nika_sv_token_empty">Токен не задан</string>
+    <string name="nika_sv_token_set">Токен задан</string>
+    <string name="nika_sv_no_mic">Дайте Нике разрешение на микрофон в настройках Android.</string>
+    <string name="nika_sv_no_recognizer">На устройстве нет сервиса распознавания речи.</string>
+    <string name="nika_sv_no_token">Сначала задайте токен сервера: Другие настройки, Умный голосовой ввод.</string>
+    <string name="nika_sv_no_field">Сначала наведите фокус на текстовое поле.</string>
+    <string name="nika_sv_error" formatted="true">Ошибка распознавания речи: %d</string>
+    <string name="nika_sv_nothing">Сервис распознавания не вернул текст.</string>
+    <string name="nika_sv_server_error" formatted="true">Сервер не ответил: %s</string>
+    <string name="nika_sv_insert_fail">Не удалось вставить текст в поле.</string>
+    <string name="nika_combo_d7_d8">Цифра 7 + Цифра 8</string>
+    <string name="nika_combo_d8_d9">Цифра 8 + Цифра 9</string>
+    <string name="nika_combo_d7_d9">Цифра 7 + Цифра 9</string>
+</resources>

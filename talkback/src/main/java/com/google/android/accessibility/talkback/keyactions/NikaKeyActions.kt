@@ -261,12 +261,26 @@ class NikaKeyActions(private val service: TalkBackService) {
 
   private val comboDownAt = HashMap<Int, Long>()
   private val comboSwallow = HashSet<Int>()
+  // nika-combo-2: the pairs of the keys have the press, the hold, the double and the triple press
   private val comboSlots =
     listOf(
       "up_down", "left_right", "up_left", "up_right", "down_left", "down_right",
       "up_d1", "up_d2", "down_d1", "down_d2", "left_d1", "left_d2", "right_d1", "right_d2",
-      "d1_d2", "d2_d3", "d1_d3", "d4_d5", "d5_d6", "d4_d6",
+      "d1_d2", "d2_d3", "d1_d3", "d4_d5", "d5_d6", "d4_d6", "d7_d8", "d8_d9", "d7_d9",
     )
+
+  private class ComboState {
+    var slot: String? = null
+    val keys = HashSet<Int>()
+    var taps = 0
+    var held = false
+    var down = false
+    var holdTask: Runnable? = null
+    var tapTask: Runnable? = null
+  }
+
+  private val comboStates = HashMap<String, ComboState>()
+  private var comboActive: ComboState? = null
 
   private fun helpOn(): Boolean = com.google.android.accessibility.talkback.macros.NikaHelpMode.on
 
@@ -292,8 +306,8 @@ class NikaKeyActions(private val service: TalkBackService) {
     }
   }
 
-  private fun comboAction(prefs: SharedPreferences, slot: String): String {
-    val key = actionKey("k_" + slot, "tap1")
+  private fun comboActionOf(prefs: SharedPreferences, slot: String, type: String): String {
+    val key = actionKey("k_" + slot, type)
     val first = prefs.getString(key, null)
     if (first != null && first != UNASSIGNED) return first
     val second =
@@ -304,6 +318,19 @@ class NikaKeyActions(private val service: TalkBackService) {
       }
     return if (second != null && second != UNASSIGNED) second else UNASSIGNED
   }
+
+  /** The press, the hold, the double and the triple press of a pair. */
+  private fun comboActions(prefs: SharedPreferences, slot: String): Array<String> =
+    arrayOf(
+      comboActionOf(prefs, slot, "tap1"),
+      comboActionOf(prefs, slot, "hold"),
+      comboActionOf(prefs, slot, "tap2"),
+      comboActionOf(prefs, slot, "tap3"),
+    )
+
+  /** The first action that the pair has (used by the help mode). */
+  private fun comboAction(prefs: SharedPreferences, slot: String): String =
+    comboActions(prefs, slot).firstOrNull { it != UNASSIGNED } ?: UNASSIGNED
 
   /** The first pair of the keys that has an action. */
   private fun comboInSet(prefs: SharedPreferences, keys: Collection<Int>): String? {
@@ -324,6 +351,8 @@ class NikaKeyActions(private val service: TalkBackService) {
       val code = event.keyCode
       if (event.action == KeyEvent.ACTION_UP) {
         comboDownAt.remove(code)
+        val st = comboActive
+        if (st != null && st.down && st.keys.contains(code)) comboRelease(st, prefs)
         return comboSwallow.remove(code) && !helpOn()
       }
       if (event.action != KeyEvent.ACTION_DOWN) return false
@@ -333,21 +362,97 @@ class NikaKeyActions(private val service: TalkBackService) {
       comboDownAt[code] = now
       if (helpOn()) return false
       if (!prefs.getBoolean(PREF_ENABLED, true)) return false
-      if ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || (inEditField && prefs.getBoolean(PREF_SKIP_EDIT, true)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) return false
+      if (inEditField && prefs.getBoolean(PREF_SKIP_EDIT, true)) return false
       for (other in others) {
         val slot = comboSlotOf(other, code) ?: continue
-        val action = comboAction(prefs, slot)
-        if (action == UNASSIGNED) continue
+        val a = comboActions(prefs, slot)
+        if (a.all { it == UNASSIGNED }) continue
         helpCancelPending()
         comboSwallow.add(other)
         comboSwallow.add(code)
-        perform(action)
+        // the first key of the pair must not run its own action
+        states[other]?.let { s ->
+          s.holdTask?.let { handler.removeCallbacks(it) }
+          s.holdTask = null
+          s.down = false
+          s.taps = 0
+        }
+        val onlyPress = a[0] != UNASSIGNED && a[1] == UNASSIGNED && a[2] == UNASSIGNED && a[3] == UNASSIGNED
+        if (onlyPress) {
+          perform(a[0])
+          return true
+        }
+        val st = comboStates.getOrPut(slot) { ComboState() }
+        st.slot = slot
+        st.keys.clear()
+        st.keys.add(other)
+        st.keys.add(code)
+        st.tapTask?.let { handler.removeCallbacks(it) }
+        st.tapTask = null
+        st.holdTask?.let { handler.removeCallbacks(it) }
+        st.holdTask = null
+        st.held = false
+        st.down = true
+        comboActive = st
+        if (a[1] != UNASSIGNED) {
+          val holdMs = prefs.getString(PREF_HOLD_MS, "500")?.toLongOrNull() ?: 500L
+          val task = Runnable {
+            if (st.down) {
+              st.held = true
+              st.taps = 0
+              perform(a[1])
+            }
+          }
+          st.holdTask = task
+          handler.postDelayed(task, holdMs)
+        }
         return true
       }
       return false
     } catch (e: Throwable) {
       return false
     }
+  }
+
+  /** One of the keys of the pair is let go: it is a press (counted) unless the hold has already run. */
+  private fun comboRelease(st: ComboState, prefs: SharedPreferences) {
+    st.holdTask?.let { handler.removeCallbacks(it) }
+    st.holdTask = null
+    st.down = false
+    if (st.held) {
+      st.held = false
+      return
+    }
+    val slot = st.slot ?: return
+    val a = comboActions(prefs, slot)
+    st.taps++
+    val maxTaps =
+      when {
+        a[3] != UNASSIGNED -> 3
+        a[2] != UNASSIGNED -> 2
+        else -> 1
+      }
+    if (st.taps >= maxTaps) {
+      comboFire(st, a)
+    } else {
+      val multiMs = prefs.getString(PREF_MULTI_MS, "350")?.toLongOrNull() ?: 350L
+      val task = Runnable { comboFire(st, a) }
+      st.tapTask = task
+      handler.postDelayed(task, multiMs)
+    }
+  }
+
+  private fun comboFire(st: ComboState, a: Array<String>) {
+    val count = st.taps.coerceIn(1, 3)
+    st.taps = 0
+    st.tapTask = null
+    val action =
+      when (count) {
+        1 -> a[0]
+        2 -> a[2]
+        else -> a[3]
+      }
+    if (action != UNASSIGNED) perform(action)
   }
   /** Help mode: while it is on a key is only described; the key with the help action ends it. */
   private fun helpPreHandle(event: KeyEvent, prefs: SharedPreferences): Boolean {
@@ -503,7 +608,7 @@ class NikaKeyActions(private val service: TalkBackService) {
       return false
     }
     if (!isVolume) {
-      if ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || (inEditField && prefs.getBoolean(PREF_SKIP_EDIT, true)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) {
+      if ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || (inEditField && prefs.getBoolean(PREF_SKIP_EDIT, true)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) {
         note.append(", text field")
         return false
       }
