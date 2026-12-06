@@ -227,6 +227,43 @@ object NikaV129Actions {
   /** The lock is made by passing the touches to the lock window (Android 11 and newer): the focus keeps working. */
   private var lockPassthrough = false
 
+  /** The setting "How the touch screen is locked": auto, new (Android 11 and newer), old (Android 8-10). */
+  const val PREF_TOUCH_MODE = "nika_touchlock_mode"
+
+  /** When a key was pressed last (uptime): the actions of the keys pass the old lock, the swipes on the screen do not. */
+  @Volatile private var lastKeyAt = 0L
+  private const val KEY_ACTION_MS = 1500L
+
+  @JvmStatic
+  fun keyPressed() {
+    lastKeyAt = SystemClock.uptimeMillis()
+  }
+
+  private fun wantPassthrough(service: TalkBackService): Boolean {
+    val mode =
+      try {
+        SharedPreferencesUtils.getSharedPreferences(service).getString(PREF_TOUCH_MODE, "auto") ?: "auto"
+      } catch (e: RuntimeException) {
+        "auto"
+      }
+    // "new" on an old Android cannot work, then the old way is taken.
+    return mode != "old" && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+  }
+
+  /**
+   * The old lock (Android 8-10, or chosen in the settings): the touch exploration stays on, so the swipes on the screen
+   * reach the screen reader. They are dropped here; the same actions from the keys go on.
+   */
+  @JvmStatic
+  fun blockGesture(service: TalkBackService, action: String?): Boolean {
+    if (lockView == null || lockPassthrough) return false
+    if (action == TOUCH_LOCK) return false
+    if (SystemClock.uptimeMillis() - lastKeyAt <= KEY_ACTION_MS) return false
+    NikaDiag.log("touchlock", "a gesture on the locked screen is dropped: " + action)
+    touchSignal(service)
+    return true
+  }
+
   /**
    * Version 88: Android lets the focus move only while the touch exploration is on. So it is no longer turned off under
    * the lock: the whole screen is made a pass-through region, the touches go straight to the lock window (which eats
@@ -272,10 +309,10 @@ object NikaV129Actions {
   }
 
   /**
-   * The own walk of the elements is needed only when the lock had to turn the touch exploration off (Android 10 and
-   * older); with the pass-through lock the screen reader moves the focus itself.
+   * Version 88/89: the touch exploration is never turned off by the lock any more (without it Android does not move the
+   * focus at all), so the screen reader moves the focus itself and the own walk of version 87 is not used.
    */
-  @JvmStatic fun isLocked(): Boolean = lockView != null && !lockPassthrough
+  @JvmStatic fun isLocked(): Boolean = false
 
   /**
    * The next or the previous element while the touch screen is locked. The own search of the
@@ -410,9 +447,9 @@ object NikaV129Actions {
       if (lockPassthrough) {
         setPassthrough(service, false)
         lockPassthrough = false
-      } else if (lockHadExploration) {
-        setExploration(service, true)
       }
+      // A lock of version 87 or older may have turned the touch exploration off: it is turned on again.
+      if (lockHadExploration) setExploration(service, true)
       NikaDiag.log("touchlock", "the touch screen is unlocked")
       say(service, service.getString(R.string.nika_touchlock_off))
       return
@@ -446,11 +483,12 @@ object NikaV129Actions {
       } catch (e: RuntimeException) {
         false
       }
-    lockPassthrough = setPassthrough(service, true)
-    if (!lockPassthrough) setExploration(service, false)
+    lockPassthrough = wantPassthrough(service) && setPassthrough(service, true)
     NikaDiag.log(
       "touchlock",
-      "the touch screen is locked, " + (if (lockPassthrough) "the touch exploration stays on" else "the touch exploration is off (old Android)"),
+      "the touch screen is locked, Android " + Build.VERSION.RELEASE + ", " +
+        (if (lockPassthrough) "the way of Android 11 and newer (the screen is fully locked)"
+        else "the way of Android 8-10 (the swipes are dropped, a double tap can still press the focused element)"),
     )
     handler.postDelayed({ if (lockView != null) ensureFocus(service) }, 400L)
     // The screen reader may turn the touch exploration on again: it is checked every two seconds while the screen is locked.
@@ -458,7 +496,6 @@ object NikaV129Actions {
       object : Runnable {
         override fun run() {
           if (lockView == null) return
-          if (!lockPassthrough) setExploration(service, false)
           ensureFocus(service)
           handler.postDelayed(this, 2000L)
         }

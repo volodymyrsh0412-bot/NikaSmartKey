@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_touchlock_mode_title">How the touch screen is locked</string>
+    <string name="nika_touchlock_mode_auto">Automatically, by the version of Android</string>
+    <string name="nika_touchlock_mode_new">Fully (Android 11 and newer)</string>
+    <string name="nika_touchlock_mode_old">As for Android 8-10 (a double tap can still press)</string>
+</resources>

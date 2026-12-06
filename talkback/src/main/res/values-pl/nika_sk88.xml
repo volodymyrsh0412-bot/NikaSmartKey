@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_touchlock_mode_title">Sposób blokady ekranu dotykowego</string>
+    <string name="nika_touchlock_mode_auto">Automatycznie, według wersji Androida</string>
+    <string name="nika_touchlock_mode_new">Całkowicie (Android 11 i nowsze)</string>
+    <string name="nika_touchlock_mode_old">Jak dla Androida 8–10 (podwójne dotknięcie może nacisnąć)</string>
+</resources>

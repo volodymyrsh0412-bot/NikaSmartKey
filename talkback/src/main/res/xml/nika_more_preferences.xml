@@ -70,6 +70,18 @@
     <com.google.android.accessibility.talkback.preference.base.NikaTouchSignalPreference
         android:key="nika_touchlock_signal"
         android:title="@string/nika_touchlock_signal_title" />
+    <com.google.android.accessibility.talkback.preference.base.NikaTouchModePreference
+        android:key="nika_touchlock_mode"
+        android:title="@string/nika_touchlock_mode_title" />
+
+
+
+
+
+
+
+
+
 
 
 

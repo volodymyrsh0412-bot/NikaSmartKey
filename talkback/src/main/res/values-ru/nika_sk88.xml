@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_touchlock_mode_title">Способ блокировки сенсора</string>
+    <string name="nika_touchlock_mode_auto">Автоматически, по версии Андроида</string>
+    <string name="nika_touchlock_mode_new">Полностью (Андроид 11 и новее)</string>
+    <string name="nika_touchlock_mode_old">Как для Андроида 8–10 (двойное касание может нажать)</string>
+</resources>

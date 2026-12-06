@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_touchlock_mode_title">Спосаб блакіроўкі сэнсара</string>
+    <string name="nika_touchlock_mode_auto">Аўтаматычна, па версіі Андроіда</string>
+    <string name="nika_touchlock_mode_new">Цалкам (Андроід 11 і навейшыя)</string>
+    <string name="nika_touchlock_mode_old">Як для Андроіда 8–10 (падвойны дотык можа націснуць)</string>
+</resources>
