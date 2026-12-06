@@ -32,6 +32,7 @@ import android.view.View
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
+import android.view.accessibility.AccessibilityWindowInfo
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.utils.Performance
@@ -236,6 +237,90 @@ object NikaV129Actions {
     } catch (e: RuntimeException) {
       // skip
     }
+  }
+
+  @JvmStatic fun isLocked(): Boolean = lockView != null
+
+  /**
+   * The next or the previous element while the touch screen is locked. The own search of the
+   * screen reader does not work under the lock, so the elements of the window of the application
+   * are walked here and the focus is put on the next one.
+   */
+  @JvmStatic
+  fun lockedNavigate(service: TalkBackService, forward: Boolean) {
+    try {
+      val windows = service.windows ?: emptyList()
+      var current: AccessibilityNodeInfo? = null
+      for (w in windows) {
+        val f = w.root?.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY)
+        if (f != null) {
+          current = f
+          break
+        }
+      }
+      var root: AccessibilityNodeInfo? = null
+      if (current != null) {
+        for (w in windows) {
+          val r = w.root ?: continue
+          if (r.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY) != null) {
+            root = r
+            break
+          }
+        }
+      }
+      if (root == null) {
+        for (w in windows) {
+          if (w.type == AccessibilityWindowInfo.TYPE_APPLICATION && w.isActive) {
+            root = w.root
+            break
+          }
+        }
+      }
+      if (root == null) {
+        for (w in windows) {
+          if (w.type == AccessibilityWindowInfo.TYPE_APPLICATION) {
+            root = w.root
+            break
+          }
+        }
+      }
+      if (root == null) root = service.rootInActiveWindow
+      if (root == null) return
+      val items = ArrayList<AccessibilityNodeInfo>()
+      collectItems(root, items, 0)
+      if (items.isEmpty()) return
+      var index = -1
+      if (current != null) {
+        for (i in items.indices) {
+          if (items[i] == current) {
+            index = i
+            break
+          }
+        }
+      }
+      val target =
+        if (index < 0) {
+          if (forward) 0 else items.size - 1
+        } else if (forward) {
+          (index + 1) % items.size
+        } else {
+          (index - 1 + items.size) % items.size
+        }
+      items[target].performAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS)
+    } catch (e: RuntimeException) {
+      // skip
+    }
+  }
+
+  private fun collectItems(node: AccessibilityNodeInfo?, out: MutableList<AccessibilityNodeInfo>, depth: Int) {
+    if (node == null || depth > 40 || out.size > 400) return
+    if (!node.isVisibleToUser) return
+    val named = !node.text.isNullOrEmpty() || !node.contentDescription.isNullOrEmpty()
+    if (node.isImportantForAccessibility && (node.isClickable || node.isFocusable || named)) {
+      out.add(node)
+      if (node.isClickable) return
+    }
+    for (i in 0 until node.childCount) collectItems(node.getChild(i), out, depth + 1)
   }
 
   /** While the screen is locked the arrows move the focus: it must exist, so it is put on the first element when there is none. */

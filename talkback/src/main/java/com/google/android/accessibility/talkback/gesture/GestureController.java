@@ -280,7 +280,14 @@ public class GestureController {
       analytics.onShortcutActionEvent(actionEvent);
     }
 
-    maybeInterruptAllFeedback(action);
+    maybeInterruptAllFeedback(action);
+    if (com.google.android.accessibility.talkback.nikafocus.NikaV129Actions.isLocked()
+        && (action.equals(service.getString(R.string.shortcut_value_next))
+            || action.equals(service.getString(R.string.shortcut_value_previous)))) {
+      com.google.android.accessibility.talkback.nikafocus.NikaV129Actions.lockedNavigate(
+          service, action.equals(service.getString(R.string.shortcut_value_next)));
+      return;
+    }
     boolean result = true;
     if (action.equals(service.getString(R.string.switch_gesture_set))) {
       speak(
