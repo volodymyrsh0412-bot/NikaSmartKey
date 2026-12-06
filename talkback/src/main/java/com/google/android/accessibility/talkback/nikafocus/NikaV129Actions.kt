@@ -238,6 +238,32 @@ object NikaV129Actions {
     }
   }
 
+  /** While the screen is locked the arrows move the focus: it must exist, so it is put on the first element when there is none. */
+  private fun ensureFocus(service: TalkBackService) {
+    try {
+      val root = service.rootInActiveWindow ?: return
+      if (root.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY) != null) return
+      val first = firstFocusable(root, 0) ?: return
+      first.performAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS)
+    } catch (e: RuntimeException) {
+      // skip
+    }
+  }
+
+  private fun firstFocusable(node: AccessibilityNodeInfo?, depth: Int): AccessibilityNodeInfo? {
+    if (node == null || depth > 30) return null
+    if (node.isVisibleToUser && node.isImportantForAccessibility &&
+      (node.isClickable || node.isFocusable || !node.text.isNullOrEmpty() || !node.contentDescription.isNullOrEmpty())
+    ) {
+      return node
+    }
+    for (i in 0 until node.childCount) {
+      val found = firstFocusable(node.getChild(i), depth + 1)
+      if (found != null) return found
+    }
+    return null
+  }
+
   private fun clearFocus(service: TalkBackService) {
     try {
       service.rootInActiveWindow?.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY)
@@ -293,12 +319,14 @@ object NikaV129Actions {
         false
       }
     setExploration(service, false)
+    handler.postDelayed({ if (lockView != null) ensureFocus(service) }, 400L)
     // The screen reader may turn the touch exploration on again: it is checked every two seconds while the screen is locked.
     val keep =
       object : Runnable {
         override fun run() {
           if (lockView == null) return
           setExploration(service, false)
+          ensureFocus(service)
           handler.postDelayed(this, 2000L)
         }
       }
