@@ -70,6 +70,15 @@
     <com.google.android.accessibility.talkback.preference.base.NikaTouchSignalPreference
         android:key="nika_touchlock_signal"
         android:title="@string/nika_touchlock_signal_title" />
+
+
+
+
+
+
+
+
+
     <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
         android:fragment="com.google.android.accessibility.talkback.preference.base.ClockSettingsFragment"
         android:key="pref_nika_clock"
