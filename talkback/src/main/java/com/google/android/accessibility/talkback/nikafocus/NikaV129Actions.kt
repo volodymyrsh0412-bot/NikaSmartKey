@@ -17,6 +17,7 @@
 package com.google.android.accessibility.talkback.nikafocus
 
 import android.accessibilityservice.AccessibilityService
+import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -30,6 +31,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityNodeInfo
 import com.google.android.accessibility.talkback.R
 import com.google.android.accessibility.talkback.TalkBackService
 import com.google.android.accessibility.utils.Performance
@@ -214,6 +216,31 @@ object NikaV129Actions {
 
   private var lockView: View? = null
   private var lastSignalAt = 0L
+  private var lockHadExploration = false
+  private var lockKeep: Runnable? = null
+
+  /** The touch exploration of the screen reader is off while the screen is locked, so that its gestures and the double touch do nothing. */
+  private fun setExploration(service: TalkBackService, enabled: Boolean) {
+    try {
+      val info = service.serviceInfo ?: return
+      val flag = AccessibilityServiceInfo.FLAG_REQUEST_TOUCH_EXPLORATION_MODE
+      val now = (info.flags and flag) != 0
+      if (now == enabled) return
+      info.flags = if (enabled) info.flags or flag else info.flags and flag.inv()
+      service.serviceInfo = info
+    } catch (e: RuntimeException) {
+      // skip
+    }
+  }
+
+  private fun clearFocus(service: TalkBackService) {
+    try {
+      service.rootInActiveWindow?.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY)
+        ?.performAction(AccessibilityNodeInfo.ACTION_CLEAR_ACCESSIBILITY_FOCUS)
+    } catch (e: RuntimeException) {
+      // skip
+    }
+  }
 
   private fun toggleTouchLock(service: TalkBackService) {
     val wm = service.getSystemService(Context.WINDOW_SERVICE) as WindowManager
@@ -225,6 +252,9 @@ object NikaV129Actions {
         // already gone
       }
       lockView = null
+      lockKeep?.let { handler.removeCallbacks(it) }
+      lockKeep = null
+      if (lockHadExploration) setExploration(service, true)
       say(service, service.getString(R.string.nika_touchlock_off))
       return
     }
@@ -251,6 +281,25 @@ object NikaV129Actions {
       )
     wm.addView(view, params)
     lockView = view
+    lockHadExploration =
+      try {
+        ((service.serviceInfo?.flags ?: 0) and AccessibilityServiceInfo.FLAG_REQUEST_TOUCH_EXPLORATION_MODE) != 0
+      } catch (e: RuntimeException) {
+        false
+      }
+    clearFocus(service)
+    setExploration(service, false)
+    // The screen reader may turn the touch exploration on again: it is checked every two seconds while the screen is locked.
+    val keep =
+      object : Runnable {
+        override fun run() {
+          if (lockView == null) return
+          setExploration(service, false)
+          handler.postDelayed(this, 2000L)
+        }
+      }
+    lockKeep = keep
+    handler.postDelayed(keep, 2000L)
     say(service, service.getString(R.string.nika_touchlock_on))
   }
 
