@@ -195,6 +195,7 @@ object NikaLinkActions {
   /** The action for a gesture or a key: the first link is opened, or the first number is dialed. */
   @JvmStatic
   fun perform(service: TalkBackService): Boolean {
+    if (com.google.android.accessibility.talkback.preference.base.NikaLicenseReminder.deny(service)) return true // nika-lic-3
     val list = entries(service, service.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY))
     if (list.isEmpty()) {
       say(service, service.getString(R.string.nika_la_none))

@@ -66,6 +66,7 @@ object NikaAppGestures {
   @JvmStatic
   fun override(service: AccessibilityService, gestureId: Int, action: String): String {
     try {
+      if (!com.google.android.accessibility.talkback.preference.base.NikaLicense.allowed(service)) return action
       val pkg = openPackage(service) ?: return action
       val value =
         SharedPreferencesUtils.getSharedPreferences(service)

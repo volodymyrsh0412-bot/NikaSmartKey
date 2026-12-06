@@ -31,6 +31,7 @@ object NikaV115Actions {
 
   @JvmStatic
   fun perform(service: TalkBackService, value: String): Boolean {
+    if (value.startsWith("nika_") && com.google.android.accessibility.talkback.preference.base.NikaLicenseReminder.deny(service)) return true // nika-lic-3
     if (value != UNL_TOGGLE) return false
     try {
       val prefs = SharedPreferencesUtils.getSharedPreferences(service)

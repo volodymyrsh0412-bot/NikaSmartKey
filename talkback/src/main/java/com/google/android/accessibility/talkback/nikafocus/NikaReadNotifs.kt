@@ -90,6 +90,7 @@ object NikaReadNotifs {
 
   @JvmStatic
   fun perform(service: TalkBackService): Boolean {
+    if (com.google.android.accessibility.talkback.preference.base.NikaLicenseReminder.deny(service)) return true // nika-lic-3
     try {
       if (!NotificationList.isAccessGranted(service)) {
         say(service, service.getString(R.string.nika_nr_noaccess), true)

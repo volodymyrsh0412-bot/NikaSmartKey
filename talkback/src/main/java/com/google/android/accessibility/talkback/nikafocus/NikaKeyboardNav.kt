@@ -25,6 +25,7 @@ import com.google.android.accessibility.talkback.TalkBackService
 object NikaKeyboardNav {
   @JvmStatic
   fun step(service: TalkBackService, forward: Boolean): Boolean {
+    if (com.google.android.accessibility.talkback.preference.base.NikaLicenseReminder.deny(service)) return true // nika-lic-3
     try {
       var keyboard: AccessibilityWindowInfo? = null
       for (w in service.windows) if (w.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD) keyboard = w

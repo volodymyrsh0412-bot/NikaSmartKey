@@ -40,6 +40,7 @@ object NikaTapActions {
 
   @JvmStatic
   fun perform(service: TalkBackService, value: String): Boolean {
+    if (value.startsWith("nika_") && com.google.android.accessibility.talkback.preference.base.NikaLicenseReminder.deny(service)) return true // nika-lic-3
     try {
       when (value) {
         TAP -> tap(service)
