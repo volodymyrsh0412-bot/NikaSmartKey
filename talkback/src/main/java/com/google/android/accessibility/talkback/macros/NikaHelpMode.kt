@@ -32,17 +32,21 @@ object NikaHelpMode {
   private val handler = Handler(Looper.getMainLooper())
   private var offTask: Runnable? = null
 
+  private var announceTask: Runnable? = null
+
   @JvmStatic
   fun toggle(service: TalkBackService) {
     on = !on
     offTask?.let { handler.removeCallbacks(it) }
     offTask = null
-    if (on) {
-      touch(service)
-      say(service, service.getString(R.string.nika_help_on))
-    } else {
-      say(service, service.getString(R.string.nika_help_off))
-    }
+    if (on) touch(service)
+    // The message is said a little later and always tells the real state: the feedback of the key that was just pressed
+    // must not swallow it, and two quick toggles must not leave a wrong message.
+    announceTask?.let { handler.removeCallbacks(it) }
+    val task =
+      Runnable { say(service, service.getString(if (on) R.string.nika_help_on else R.string.nika_help_off)) }
+    announceTask = task
+    handler.postDelayed(task, 350L)
   }
 
   /** Every key press in the help mode postpones the automatic end of it. */

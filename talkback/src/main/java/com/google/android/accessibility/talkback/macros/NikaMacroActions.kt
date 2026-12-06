@@ -55,6 +55,7 @@ object NikaMacroActions {
 
   @JvmField
   val CALLS: List<Fixed> = listOf(
+      Fixed(NikaCallActions.ACTION, R.string.nika_act_call),
       Fixed(NikaCallActions.DECLINE, R.string.nika_act_call_decline),
       Fixed(NikaCallActions.QUICK, R.string.nika_act_call_quick),
     )
@@ -308,11 +309,11 @@ object NikaMacroActions {
         }
         NikaMacros.WAIT -> next(step.n.coerceIn(0, 60) * 1000L)
         NikaMacros.SAY -> {
-          say(service, step.a)
+          say(service, NikaMacroVars.expand(service, step.a))
           next(900L)
         }
         NikaMacros.TYPE -> {
-          typeText(service, step.a)
+          typeText(service, NikaMacroVars.expand(service, step.a))
           next()
         }
         NikaMacros.APP -> {
