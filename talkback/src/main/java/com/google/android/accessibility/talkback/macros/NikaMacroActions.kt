@@ -51,6 +51,12 @@ object NikaMacroActions {
       Fixed(REC_STOP, R.string.nika_act_mac_stop),
       Fixed(HELP, R.string.nika_act_help),
       Fixed(HOLD_FOCUS, R.string.nika_act_hold_focus),
+      Fixed(com.google.android.accessibility.talkback.nikafocus.NikaSmartVoice.ACTION, R.string.nika_act_smart_voice),
+      Fixed(com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.GRID, R.string.nika_act_grid),
+      Fixed(com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.OCR, R.string.nika_act_ocr_el),
+      Fixed(com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.SET_VALUE, R.string.nika_act_set_value),
+      Fixed(com.google.android.accessibility.talkback.nikafocus.NikaSmartEdit.ACTION, R.string.nika_act_smart_edit),
+      Fixed(com.google.android.accessibility.talkback.nikafocus.NikaSmartEdit.CLIP_PASTE, R.string.nika_act_clip_paste),
     )
 
   @JvmField
@@ -86,7 +92,11 @@ object NikaMacroActions {
 
   @JvmStatic
   fun perform(service: TalkBackService, value: String): Boolean {
-    if ((value.startsWith(PREFIX) || value == REC_CLICK || value == REC_HOLD || NikaVoiceCmds.isCmdAction(value)) && com.google.android.accessibility.talkback.preference.base.NikaLicenseReminder.deny(service)) return true // nika-lic-1
+    if ((value.startsWith(PREFIX) || value == REC_CLICK || value == REC_HOLD || NikaVoiceCmds.isCmdAction(value) ||
+        // Version 93: the new actions of version 92 also need the activation.
+        value == com.google.android.accessibility.talkback.nikafocus.NikaSmartVoice.ACTION ||
+        com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.isAction(value) ||
+        com.google.android.accessibility.talkback.nikafocus.NikaSmartEdit.isAction(value)) && com.google.android.accessibility.talkback.preference.base.NikaLicenseReminder.deny(service)) return true // nika-lic-1
     try {
       when {
         value == REC_CLICK -> recordFocused(service, NikaMacros.CLICK)
@@ -99,6 +109,9 @@ object NikaMacroActions {
         value == NikaCallActions.ACTION -> NikaCallActions.perform(service)
         value == NikaCallActions.DECLINE || value == NikaCallActions.QUICK -> NikaCallActions.run(service, value)
         value == HOLD_FOCUS -> NikaHoldFocus.toggle(service)
+        value == com.google.android.accessibility.talkback.nikafocus.NikaSmartVoice.ACTION -> com.google.android.accessibility.talkback.nikafocus.NikaSmartVoice.perform(service)
+        com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.isAction(value) -> com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.perform(service, value)
+        com.google.android.accessibility.talkback.nikafocus.NikaSmartEdit.isAction(value) -> com.google.android.accessibility.talkback.nikafocus.NikaSmartEdit.perform(service, value)
         NikaVoiceCmds.isCmdAction(value) -> NikaVoiceCmds.performCmd(service, value)
         value.startsWith(PREFIX) -> start(service, value.removePrefix(PREFIX))
         else -> return false
@@ -306,6 +319,37 @@ object NikaMacroActions {
           } else {
             say(service, service.getString(R.string.nika_mac_wait_timeout))
           }
+        }
+        NikaMacros.SMART_VOICE -> {
+          com.google.android.accessibility.talkback.nikafocus.NikaSmartVoice.perform(service)
+          next()
+        }
+        NikaMacros.ASK_AI -> {
+          // Version 143: ask the AI of the smart voice typing; the macro goes on when the answer comes.
+          com.google.android.accessibility.talkback.nikafocus.NikaSmartVoice.ask(service, NikaMacroVars.expand(service, step.a)) { answer, error ->
+            if (answer != null) {
+              when (step.b) {
+                "type" -> typeText(service, answer)
+                "copy" -> {
+                  try {
+                    val cm = service.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                    cm.setPrimaryClip(android.content.ClipData.newPlainText("AI", answer))
+                    say(service, service.getString(R.string.nika_mac_askai_copied))
+                  } catch (e: RuntimeException) {
+                    // skip
+                  }
+                }
+                else -> say(service, answer)
+              }
+            } else if (step.n == 0) {
+              say(service, service.getString(R.string.nika_mac_askai_fail, error ?: ""))
+            }
+            next(if (step.b == "say" || step.b.isEmpty()) 900L else 400L)
+          }
+        }
+        NikaMacros.CLIP_CLEAR -> {
+          com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.clearClipboard(service)
+          next()
         }
         NikaMacros.WAIT -> next(step.n.coerceIn(0, 60) * 1000L)
         NikaMacros.SAY -> {

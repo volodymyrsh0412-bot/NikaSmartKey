@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_smv_title">Smart voice typing</string>
+    <string name="nika_smv_menu_summary">AI service, token, filter words and send words</string>
+    <string name="nika_mac_t_smartvoice">Smart voice typing</string>
+    <string name="nika_smv_provider">AI service</string>
+    <string-array name="nika_smv_provider_entries">
+        <item>Automatically (the first service with a key)</item>
+        <item>Without AI (as heard)</item>
+        <item>Gemini</item>
+        <item>Claude</item>
+        <item>OpenAI (GPT)</item>
+        <item>Grok</item>
+        <item>Mistral</item>
+        <item>OpenRouter</item>
+        <item>Groq</item>
+        <item>Own server</item>
+    </string-array>
+    <string name="nika_smv_key">Own token</string>
+    <string name="nika_smv_key_help">Paste the API key of this service. If it is empty, the key from the translator settings is used.</string>
+    <string name="nika_smv_key_set">Entered</string>
+    <string name="nika_smv_model">Model</string>
+    <string name="nika_smv_model_help">Optional. Empty: the usual model of the service.</string>
+    <string name="nika_smv_filter">Filter words</string>
+    <string name="nika_smv_filter_help">Words that are taken out of the text, separated by commas or on separate lines.</string>
+    <string name="nika_smv_send">Send words</string>
+    <string name="nika_smv_send_help">If the phrase ends with one of these words, the word is taken out and Send is pressed after the text is put in.</string>
+    <string name="nika_smv_empty">Not set</string>
+    <string name="nika_smv_working">Correcting</string>
+    <string name="nika_smv_ai_fail">The AI did not answer, the text goes in as heard</string>
+    <string name="nika_smv_sent">Sent</string>
+    <string name="nika_smv_no_send">The Send button was not found</string>
+    <string name="nika_smv_test">Check the connection</string>
+    <string name="nika_smv_test_summary">Sends a short text to the chosen service and tells the answer or the error</string>
+    <string name="nika_smv_test_wait">Checking…</string>
+    <string name="nika_smv_test_noservice">No AI service: choose a service or enter a key.</string>
+    <string name="nika_smv_test_nokey">%1$s: there is no key. Enter your own token or the key in the translator settings.</string>
+    <string name="nika_smv_test_key_own">the own token</string>
+    <string name="nika_smv_test_key_tr">the key from the translator settings</string>
+    <string name="nika_smv_test_ok">The connection works.\nService: %1$s\nModel: %2$s\nKey: %3$s\nAnswer: %4$s</string>
+    <string name="nika_smv_test_fail">No connection.\nService: %1$s\nModel: %2$s\nKey: %3$s\nError: %4$s</string>
+    <string name="nika_smv_key_title">API key: %1$s</string>
+    <string name="nika_smv_token_title">Server token</string>
+    <string name="nika_smv_key_choose">First choose the AI service above.</string>
+    <string name="nika_smv_server">Server address</string>
+    <string name="nika_smv_server_help">The full address, for example http://1.2.3.4:12321/ask. Nika sends there the token, what was said and the text of the field.</string>
+</resources>

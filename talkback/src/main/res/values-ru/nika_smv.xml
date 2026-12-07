@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_smv_title">Умный голосовой ввод</string>
+    <string name="nika_smv_menu_summary">Сервис ИИ, токен, слова-фильтры и слова отправки</string>
+    <string name="nika_mac_t_smartvoice">Умный голосовой ввод</string>
+    <string name="nika_smv_provider">Сервис ИИ</string>
+    <string-array name="nika_smv_provider_entries">
+        <item>Автоматически (первый сервис с ключом)</item>
+        <item>Без ИИ (как услышано)</item>
+        <item>Gemini</item>
+        <item>Claude</item>
+        <item>OpenAI (GPT)</item>
+        <item>Grok</item>
+        <item>Mistral</item>
+        <item>OpenRouter</item>
+        <item>Groq</item>
+        <item>Свой сервер</item>
+    </string-array>
+    <string name="nika_smv_key">Свой токен</string>
+    <string name="nika_smv_key_help">Вставьте ключ API этого сервиса. Если пусто, берётся ключ из настроек переводчика.</string>
+    <string name="nika_smv_key_set">Введён</string>
+    <string name="nika_smv_model">Модель</string>
+    <string name="nika_smv_model_help">Необязательно. Пусто: обычная модель сервиса.</string>
+    <string name="nika_smv_filter">Слова-фильтры</string>
+    <string name="nika_smv_filter_help">Слова, которые убираются из текста, через запятую или каждое с новой строки.</string>
+    <string name="nika_smv_send">Слова отправки</string>
+    <string name="nika_smv_send_help">Если фраза кончается одним из этих слов, слово убирается, а после вставки текста нажимается «Отправить».</string>
+    <string name="nika_smv_empty">Не задано</string>
+    <string name="nika_smv_working">Исправляю</string>
+    <string name="nika_smv_ai_fail">ИИ не ответил, вставляю как услышано</string>
+    <string name="nika_smv_sent">Отправлено</string>
+    <string name="nika_smv_no_send">Кнопка отправки не найдена</string>
+    <string name="nika_smv_test">Проверить соединение</string>
+    <string name="nika_smv_test_summary">Отправляет короткий текст выбранному сервису и говорит ответ или ошибку</string>
+    <string name="nika_smv_test_wait">Проверяю…</string>
+    <string name="nika_smv_test_noservice">Нет сервиса ИИ: выберите сервис или введите ключ.</string>
+    <string name="nika_smv_test_nokey">%1$s: нет ключа. Введите свой токен или ключ в настройках переводчика.</string>
+    <string name="nika_smv_test_key_own">свой токен</string>
+    <string name="nika_smv_test_key_tr">ключ из настроек переводчика</string>
+    <string name="nika_smv_test_ok">Соединение работает.\nСервис: %1$s\nМодель: %2$s\nКлюч: %3$s\nОтвет: %4$s</string>
+    <string name="nika_smv_test_fail">Нет соединения.\nСервис: %1$s\nМодель: %2$s\nКлюч: %3$s\nОшибка: %4$s</string>
+    <string name="nika_smv_key_title">Ключ API: %1$s</string>
+    <string name="nika_smv_token_title">Токен сервера</string>
+    <string name="nika_smv_key_choose">Сначала выберите сервис ИИ выше.</string>
+    <string name="nika_smv_server">Адрес сервера</string>
+    <string name="nika_smv_server_help">Полный адрес, например http://1.2.3.4:12321/ask. Ника отправляет туда токен, сказанное и текст поля.</string>
+</resources>
