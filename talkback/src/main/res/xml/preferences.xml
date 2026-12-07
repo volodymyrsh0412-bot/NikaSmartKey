@@ -171,4 +171,9 @@
         android:summary="@string/nika_up_summary"
         android:title="@string/nika_up_title" />
   </com.google.android.accessibility.material.preference.AccessibilitySuitePreferenceCategory>
+    <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
+        android:fragment="com.google.android.accessibility.talkback.preference.base.SmartVoiceFragment"
+        android:key="pref_nika_smart_voice"
+        android:summary="@string/nika_smv_menu_summary"
+        android:title="@string/nika_smv_title" />
 </PreferenceScreen>

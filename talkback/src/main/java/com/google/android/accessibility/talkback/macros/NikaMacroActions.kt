@@ -55,6 +55,8 @@ object NikaMacroActions {
       Fixed(com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.GRID, R.string.nika_act_grid),
       Fixed(com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.OCR, R.string.nika_act_ocr_el),
       Fixed(com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.SET_VALUE, R.string.nika_act_set_value),
+      Fixed(com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.VERT_DOWN, R.string.nika_act_vert_down),
+      Fixed(com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.VERT_UP, R.string.nika_act_vert_up),
       Fixed(com.google.android.accessibility.talkback.nikafocus.NikaSmartEdit.ACTION, R.string.nika_act_smart_edit),
       Fixed(com.google.android.accessibility.talkback.nikafocus.NikaSmartEdit.CLIP_PASTE, R.string.nika_act_clip_paste),
     )
