@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_editmode_title">When the keys go into a text field</string>
+    <string name="nika_editmode_focus">At once, when the focus is on the field</string>
+    <string name="nika_editmode_activate">Only after the center key on the field</string>
+</resources>

@@ -161,10 +161,50 @@ object NikaV129Actions {
   private var browseEnd: Runnable? = null
   private val launchable = HashMap<String, Boolean>()
 
+  /** Version 91: when the keys go into a text field: "focus" (as soon as the focus is on it) or "activate" (after it is activated). */
+  const val PREF_EDIT_MODE = "nika_sk_edit_mode"
+  private var activeField: AccessibilityNodeInfo? = null
+
+  /** Whether the keys may go into the text field in focus now. */
+  @JvmStatic
+  fun editActive(service: TalkBackService): Boolean {
+    val mode =
+      try {
+        SharedPreferencesUtils.getSharedPreferences(service).getString(PREF_EDIT_MODE, "focus") ?: "focus"
+      } catch (e: RuntimeException) {
+        "focus"
+      }
+    if (mode != "activate") return true
+    val f = activeField ?: return false
+    return try {
+      val cur = service.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY)
+      cur != null && cur == f
+    } catch (e: RuntimeException) {
+      false
+    }
+  }
+
+  private fun trackEdit(event: AccessibilityEvent) {
+    when (event.eventType) {
+      AccessibilityEvent.TYPE_VIEW_CLICKED -> {
+        val s = event.source
+        if (s != null && s.isEditable) {
+          activeField = s
+          NikaDiag.log("key", "the text field is activated: the keys go into it")
+        }
+      }
+      AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED -> {
+        val s = event.source
+        if (activeField != null && (s == null || s != activeField)) activeField = null
+      }
+    }
+  }
+
   /** Called for every accessibility event: remembers the order in which the apps were used. */
   @JvmStatic
   fun onEvent(service: TalkBackService, event: AccessibilityEvent?) {
     try {
+      if (event != null) trackEdit(event)
       if (event == null || browsing || event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
       val pkg = event.packageName?.toString() ?: return
       if (pkg == service.packageName || pkg == "com.android.systemui") return

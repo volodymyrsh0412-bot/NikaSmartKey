@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_editmode_title">Kiedy klawisze trafiają do pola edycji</string>
+    <string name="nika_editmode_focus">Od razu, gdy fokus jest na polu</string>
+    <string name="nika_editmode_activate">Dopiero po środkowym klawiszu na polu</string>
+</resources>

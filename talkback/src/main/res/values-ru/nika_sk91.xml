@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_editmode_title">Когда клавиши идут в поле редактирования</string>
+    <string name="nika_editmode_focus">Сразу, когда фокус на поле</string>
+    <string name="nika_editmode_activate">Только после центральной клавиши на поле</string>
+</resources>

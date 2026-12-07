@@ -73,6 +73,18 @@
     <com.google.android.accessibility.talkback.preference.base.NikaTouchModePreference
         android:key="nika_touchlock_mode"
         android:title="@string/nika_touchlock_mode_title" />
+    <com.google.android.accessibility.talkback.preference.base.NikaEditModePreference
+        android:key="nika_sk_edit_mode"
+        android:title="@string/nika_editmode_title" />
+
+
+
+
+
+
+
+
+
 
 
 
