@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_light_title">Light mode for weak phones</string>
+    <string-array name="nika_light_entries">
+        <item>Auto (on up to 3 GB of memory)</item>
+        <item>On</item>
+        <item>Off</item>
+    </string-array>
+    <string-array name="nika_light_values" translatable="false">
+        <item>auto</item>
+        <item>on</item>
+        <item>off</item>
+    </string-array>
+</resources>

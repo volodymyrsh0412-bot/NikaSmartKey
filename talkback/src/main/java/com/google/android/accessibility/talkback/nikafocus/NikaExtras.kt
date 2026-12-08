@@ -193,6 +193,12 @@ object NikaExtras {
 
   private fun watchClipboard(service: TalkBackService) {
     if (clipWatched) return
+    if (com.google.android.accessibility.utils.NikaLight.isOn(service)) {
+      // Version 99: the light mode for weak phones does not keep the history of the clipboard.
+      clipWatched = true
+      NikaDiag.log("clip", "light mode: the history of the clipboard is off")
+      return
+    }
     clipWatched = true
     try {
       val cm = service.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return

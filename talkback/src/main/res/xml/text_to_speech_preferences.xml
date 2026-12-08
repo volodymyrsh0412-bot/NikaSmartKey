@@ -99,4 +99,5 @@
       android:key="nika_ca_lang"
       android:summary="%s"
       android:title="@string/nika_ca_lang_title" />
+  <ListPreference android:key="nika_light" android:defaultValue="auto" android:title="@string/nika_light_title" android:summary="%s" android:entries="@array/nika_light_entries" android:entryValues="@array/nika_light_values" />
 </PreferenceScreen>

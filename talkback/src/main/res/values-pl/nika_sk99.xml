@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_light_title">Tryb lekki dla słabych telefonów</string>
+    <string-array name="nika_light_entries">
+        <item>Automatycznie (włączony przy pamięci do 3 GB)</item>
+        <item>Włączony</item>
+        <item>Wyłączony</item>
+    </string-array>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_light_title">Лёгкі рэжым для слабых тэлефонаў</string>
+    <string-array name="nika_light_entries">
+        <item>Аўтаматычна (уключаны, калі памяці да 3 ГБ)</item>
+        <item>Уключаны</item>
+        <item>Выключаны</item>
+    </string-array>
+</resources>
