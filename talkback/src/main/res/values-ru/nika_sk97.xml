@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_act_del_back">Удалить символ перед курсором</string>
+    <string name="nika_act_del_fwd">Удалить символ после курсора</string>
+    <string name="nika_act_del_word_back">Удалить слово перед курсором</string>
+    <string name="nika_act_del_word_fwd">Удалить слово после курсора</string>
+    <string name="nika_del_said" formatted="true">%1$s, удалено</string>
+    <string name="nika_del_space">пробел</string>
+    <string name="nika_del_newline">новая строка</string>
+    <string name="nika_del_nothing_before">Перед курсором нечего удалять</string>
+    <string name="nika_del_nothing_after">После курсора нечего удалять</string>
+    <string name="nika_del_no_field">Нет поля редактирования</string>
+    <string name="nika_del_fail">Не удалось удалить</string>
+</resources>

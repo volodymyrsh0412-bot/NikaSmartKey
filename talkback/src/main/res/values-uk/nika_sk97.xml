@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_act_del_back">Видалити символ перед курсором</string>
+    <string name="nika_act_del_fwd">Видалити символ після курсора</string>
+    <string name="nika_act_del_word_back">Видалити слово перед курсором</string>
+    <string name="nika_act_del_word_fwd">Видалити слово після курсора</string>
+    <string name="nika_del_said" formatted="true">%1$s, видалено</string>
+    <string name="nika_del_space">пробіл</string>
+    <string name="nika_del_newline">новий рядок</string>
+    <string name="nika_del_nothing_before">Перед курсором нічого видаляти</string>
+    <string name="nika_del_nothing_after">Після курсора нічого видаляти</string>
+    <string name="nika_del_no_field">Немає поля редагування</string>
+    <string name="nika_del_fail">Не вдалося видалити</string>
+</resources>

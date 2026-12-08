@@ -58,6 +58,10 @@ object NikaMacroActions {
       Fixed(com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.VERT_DOWN, R.string.nika_act_vert_down),
       Fixed(com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.VERT_UP, R.string.nika_act_vert_up),
       Fixed(com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.VERT_TOGGLE, R.string.nika_act_vert_toggle),
+      Fixed(com.google.android.accessibility.talkback.nikafocus.NikaDeleteActions.BACK, R.string.nika_act_del_back),
+      Fixed(com.google.android.accessibility.talkback.nikafocus.NikaDeleteActions.FWD, R.string.nika_act_del_fwd),
+      Fixed(com.google.android.accessibility.talkback.nikafocus.NikaDeleteActions.WORD_BACK, R.string.nika_act_del_word_back),
+      Fixed(com.google.android.accessibility.talkback.nikafocus.NikaDeleteActions.WORD_FWD, R.string.nika_act_del_word_fwd),
       Fixed(com.google.android.accessibility.talkback.nikafocus.NikaSmartEdit.ACTION, R.string.nika_act_smart_edit),
       Fixed(com.google.android.accessibility.talkback.nikafocus.NikaSmartEdit.CLIP_PASTE, R.string.nika_act_clip_paste),
     )
@@ -114,6 +118,7 @@ object NikaMacroActions {
         value == HOLD_FOCUS -> NikaHoldFocus.toggle(service)
         value == com.google.android.accessibility.talkback.nikafocus.NikaSmartVoice.ACTION -> com.google.android.accessibility.talkback.nikafocus.NikaSmartVoice.perform(service)
         com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.isAction(value) -> com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.perform(service, value)
+        com.google.android.accessibility.talkback.nikafocus.NikaDeleteActions.isAction(value) -> com.google.android.accessibility.talkback.nikafocus.NikaDeleteActions.perform(service, value)
         com.google.android.accessibility.talkback.nikafocus.NikaSmartEdit.isAction(value) -> com.google.android.accessibility.talkback.nikafocus.NikaSmartEdit.perform(service, value)
         NikaVoiceCmds.isCmdAction(value) -> NikaVoiceCmds.performCmd(service, value)
         value.startsWith(PREFIX) -> start(service, value.removePrefix(PREFIX))

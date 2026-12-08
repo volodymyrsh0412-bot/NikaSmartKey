@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_act_del_back">Usuń znak przed kursorem</string>
+    <string name="nika_act_del_fwd">Usuń znak za kursorem</string>
+    <string name="nika_act_del_word_back">Usuń słowo przed kursorem</string>
+    <string name="nika_act_del_word_fwd">Usuń słowo za kursorem</string>
+    <string name="nika_del_said" formatted="true">%1$s, usunięto</string>
+    <string name="nika_del_space">spacja</string>
+    <string name="nika_del_newline">nowy wiersz</string>
+    <string name="nika_del_nothing_before">Przed kursorem nie ma nic do usunięcia</string>
+    <string name="nika_del_nothing_after">Za kursorem nie ma nic do usunięcia</string>
+    <string name="nika_del_no_field">Brak pola edycji</string>
+    <string name="nika_del_fail">Nie udało się usunąć</string>
+</resources>

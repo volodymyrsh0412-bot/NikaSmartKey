@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_act_del_back">Delete the character before the cursor</string>
+    <string name="nika_act_del_fwd">Delete the character after the cursor</string>
+    <string name="nika_act_del_word_back">Delete the word before the cursor</string>
+    <string name="nika_act_del_word_fwd">Delete the word after the cursor</string>
+    <string name="nika_del_said" formatted="true">%1$s, deleted</string>
+    <string name="nika_del_space">space</string>
+    <string name="nika_del_newline">new line</string>
+    <string name="nika_del_nothing_before">Nothing to delete before the cursor</string>
+    <string name="nika_del_nothing_after">Nothing to delete after the cursor</string>
+    <string name="nika_del_no_field">No text field</string>
+    <string name="nika_del_fail">Could not delete</string>
+</resources>
