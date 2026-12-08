@@ -35,6 +35,10 @@ import android.provider.Settings
  * given and no speech has started for 3.5 seconds, and connects to the engine again. It acts only after it has seen at
  * least one speech on this phone (so it never acts on a phone where it cannot see the speech), and not more often than
  * once in 20 seconds. Once a minute the diary also gets how much memory the phone has free and how much Nika takes.
+ *
+ * Version 100 / Nika 149: when the chosen engine failed and the screen reader went over to another one (for example to
+ * Google), the guard comes back to the chosen engine (the one of the setting of Nika, or the preferred engine of the
+ * system) every 30 seconds; if the chosen engine fails again soon, it waits longer (up to 10 minutes).
  */
 object NikaTtsWatch {
   private const val WAIT_MS = 3500L
@@ -51,6 +55,9 @@ object NikaTtsWatch {
   private var fixes = 0
   private val check = Runnable { check() }
   private val mem = Runnable { memory() }
+  private val back = Runnable { returnToChosen() }
+  private var backMs = 30000L
+  private var lastReturn = 0L
 
   @JvmStatic
   fun onSpeak(context: Context, speechController: Any, text: CharSequence?) {
@@ -95,6 +102,7 @@ object NikaTtsWatch {
       NikaDiag.log("tts", "the guard cannot watch the sound: " + e)
     }
     main.postDelayed(mem, 5000L)
+    main.postDelayed(back, 30000L)
   }
 
   private fun isSpeech(a: AudioAttributes?): Boolean {
@@ -116,50 +124,115 @@ object NikaTtsWatch {
     reconnect()
   }
 
+  private fun wrapper(): Any? {
+    val sc = controller ?: return null
+    var k: Class<*>? = sc.javaClass
+    while (k != null) {
+      for (f in k.declaredFields) {
+        if (f.type.simpleName == "FailoverTextToSpeech") {
+          f.isAccessible = true
+          return f.get(sc)
+        }
+      }
+      k = k.superclass
+    }
+    return null
+  }
+
+  private fun engines(c: Context): Set<String> {
+    val engines = HashSet<String>()
+    try {
+      for (r in c.packageManager.queryIntentServices(Intent("android.intent.action.TTS_SERVICE"), 0)) {
+        engines.add(r.serviceInfo.packageName)
+      }
+    } catch (e: Throwable) {
+      // skip
+    }
+    return engines
+  }
+
+  /** The engine the screen reader speaks with now. */
+  private fun current(fo: Any, engines: Set<String>): String? {
+    try {
+      val f = fo.javaClass.getDeclaredField("ttsEngine")
+      f.isAccessible = true
+      val v = f.get(fo) as? String
+      if (!v.isNullOrEmpty()) return v
+    } catch (e: Throwable) {
+      // the name is different: look at all the texts of the wrapper
+    }
+    var engine: String? = null
+    for (f in fo.javaClass.declaredFields) {
+      if (f.type != String::class.java) continue
+      f.isAccessible = true
+      val v = f.get(fo) as? String ?: continue
+      if (engines.contains(v)) {
+        engine = v
+        if (f.name.contains("ngine")) break
+      }
+    }
+    return engine
+  }
+
+  /** The engine the person chose: in the setting of Nika, or else the preferred engine of the system. */
+  private fun chosen(c: Context): String? {
+    val p =
+      try {
+        SharedPreferencesUtils.getSharedPreferences(c).getString("pref_tts_engine", null)
+      } catch (e: Throwable) {
+        null
+      }
+    if (!p.isNullOrEmpty()) return p
+    return Settings.Secure.getString(c.contentResolver, "tts_default_synth")
+  }
+
+  private fun returnToChosen() {
+    main.removeCallbacks(back)
+    try {
+      val c = app ?: return
+      val fo = wrapper() ?: return
+      val engines = engines(c)
+      val cur = current(fo, engines)
+      val want = chosen(c)
+      if (want.isNullOrEmpty() || cur.isNullOrEmpty() || want == cur || !engines.contains(want)) {
+        if (want == cur && SystemClock.uptimeMillis() - lastReturn > 600000L) backMs = 30000L
+        return
+      }
+      val now = SystemClock.uptimeMillis()
+      if (lastReturn > 0L && now - lastReturn < 120000L) backMs = minOf(backMs * 2, 600000L)
+      lastReturn = now
+      NikaDiag.log("tts", "the screen reader speaks with " + cur + ", the chosen engine is " + want + ": coming back to it")
+      setEngine(fo, want)
+    } catch (e: Throwable) {
+      NikaDiag.log("tts", "coming back to the chosen engine failed: " + e)
+    } finally {
+      main.postDelayed(back, backMs)
+    }
+  }
+
   /** Connects to the speech engine again through FailoverTextToSpeech (kept by name in proguard-rules.pro). */
   private fun reconnect() {
     val c = app ?: return
-    val sc = controller ?: return
     try {
-      var fo: Any? = null
-      var k: Class<*>? = sc.javaClass
-      while (k != null && fo == null) {
-        for (f in k.declaredFields) {
-          if (f.type.simpleName == "FailoverTextToSpeech") {
-            f.isAccessible = true
-            fo = f.get(sc)
-            break
-          }
-        }
-        k = k.superclass
-      }
+      val fo = wrapper()
       if (fo == null) {
         NikaDiag.log("tts", "the engine wrapper is not found")
         return
       }
-      val engines = HashSet<String>()
-      try {
-        for (r in c.packageManager.queryIntentServices(Intent("android.intent.action.TTS_SERVICE"), 0)) {
-          engines.add(r.serviceInfo.packageName)
-        }
-      } catch (e: Throwable) {
-        // skip
-      }
-      var engine: String? = null
-      for (f in fo.javaClass.declaredFields) {
-        if (f.type != String::class.java) continue
-        f.isAccessible = true
-        val v = f.get(fo) as? String ?: continue
-        if (engines.contains(v)) {
-          engine = v
-          if (f.name.contains("ngine")) break
-        }
-      }
+      var engine = current(fo, engines(c))
       if (engine == null) engine = Settings.Secure.getString(c.contentResolver, "tts_default_synth")
       if (engine.isNullOrEmpty()) {
         NikaDiag.log("tts", "the engine is not known")
         return
       }
+      setEngine(fo, engine)
+    } catch (e: Throwable) {
+      NikaDiag.log("tts", "connecting again failed: " + e)
+    }
+  }
+
+  private fun setEngine(fo: Any, engine: String) {
+    try {
       val ms = fo.javaClass.declaredMethods
       val two =
         ms.firstOrNull {
@@ -181,7 +254,7 @@ object NikaTtsWatch {
       }
       NikaDiag.log("tts", "no way to connect again: " + ms.joinToString { it.name })
     } catch (e: Throwable) {
-      NikaDiag.log("tts", "connecting again failed: " + e)
+      NikaDiag.log("tts", "connecting to " + engine + " failed: " + e)
     }
   }
 
