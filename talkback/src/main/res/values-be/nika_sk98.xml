@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_t9_deleted" formatted="true">%1$s, сцёрта</string>
+    <string name="nika_t9_letter">літара</string>
+    <string name="nika_t9_nothing">Няма чаго сціраць</string>
+    <string name="nika_t9_cleared">Тэкст сцёрты</string>
+</resources>

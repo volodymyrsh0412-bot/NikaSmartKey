@@ -103,6 +103,7 @@ object NikaMacroActions {
         // Version 93: the new actions of version 92 also need the activation.
         value == com.google.android.accessibility.talkback.nikafocus.NikaSmartVoice.ACTION ||
         com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.isAction(value) ||
+        com.google.android.accessibility.talkback.nikafocus.NikaDeleteActions.isAction(value) ||
         com.google.android.accessibility.talkback.nikafocus.NikaSmartEdit.isAction(value)) && com.google.android.accessibility.talkback.preference.base.NikaLicenseReminder.deny(service)) return true // nika-lic-1
     try {
       when {

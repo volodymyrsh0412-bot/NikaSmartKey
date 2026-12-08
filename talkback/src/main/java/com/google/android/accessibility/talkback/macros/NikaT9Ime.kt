@@ -31,8 +31,9 @@ import com.google.android.accessibility.utils.output.SpeechController
 /**
  * Nika SmartKey: a keyboard without any screen. The letters are typed with the number buttons of the phone,
  * as on old phones: press "2" once for the first letter, again and again for the next ones.
- * Star changes the language (Ukrainian, English, digits). Pound changes the size of the letters.
- * One short press of pound changes the size of the letters, two quick ones give a new line.
+ * Version 98 (SmartKey): star — one press changes the language (Ukrainian, English, digits), a hold gives a new line.
+ * Pound — one press deletes the character before the cursor, two quick presses change the size of the letters, a hold
+ * (about a second) deletes all the text of the field.
  */
 class NikaT9Ime : InputMethodService() {
   private val handler = Handler(Looper.getMainLooper())
@@ -45,7 +46,11 @@ class NikaT9Ime : InputMethodService() {
   private var lastTime = 0L
   private var composing = false
   private var poundTime = 0L
-  private var shiftBefore = 0
+  private var poundHeld = false
+  private var starHeld = false
+  private val poundSingle = Runnable { poundTime = 0L; deleteOne() }
+  private val poundHold = Runnable { poundHeld = true; handler.removeCallbacks(poundSingle); poundTime = 0L; deleteAll() }
+  private val starHold = Runnable { starHeld = true; newLine() }
 
   override fun onEvaluateInputViewShown(): Boolean = false
 
@@ -98,10 +103,21 @@ class NikaT9Ime : InputMethodService() {
     }
     when (keyCode) {
       KeyEvent.KEYCODE_STAR -> {
-        if (event.repeatCount == 0) switchMode()
+        if (event.repeatCount == 0) {
+          starHeld = false
+          handler.removeCallbacks(starHold)
+          handler.postDelayed(starHold, HOLD_MS)
+        }
         return true
       }
-      KeyEvent.KEYCODE_POUND -> return true
+      KeyEvent.KEYCODE_POUND -> {
+        if (event.repeatCount == 0) {
+          poundHeld = false
+          handler.removeCallbacks(poundHold)
+          handler.postDelayed(poundHold, CLEAR_MS)
+        }
+        return true
+      }
       KeyEvent.KEYCODE_DEL -> {
         if (composing) {
           handler.removeCallbacks(commit)
@@ -120,23 +136,29 @@ class NikaT9Ime : InputMethodService() {
   override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
     if (currentInputConnection == null) return super.onKeyUp(keyCode, event)
     val d = digitOf(keyCode)
-    if (d >= 0 || keyCode == KeyEvent.KEYCODE_STAR) return true
+    if (d >= 0) return true
+    if (keyCode == KeyEvent.KEYCODE_STAR) {
+      handler.removeCallbacks(starHold)
+      if (!starHeld) switchMode()
+      starHeld = false
+      return true
+    }
     if (keyCode == KeyEvent.KEYCODE_POUND) {
-      if (event.eventTime - event.downTime < 450L) {
-        val now = SystemClock.uptimeMillis()
-        if (poundTime != 0L && now - poundTime < 450L) {
-          // The second quick press: the size of the letters stays as it was, a new line is typed.
-          poundTime = 0L
-          shift = shiftBefore
-          finish()
-          currentInputConnection?.sendKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_ENTER))
-          currentInputConnection?.sendKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_ENTER))
-          speak(getString(R.string.nika_t9_newline))
-        } else {
-          shiftBefore = shift
-          poundTime = now
-          toggleShift()
-        }
+      handler.removeCallbacks(poundHold)
+      if (poundHeld) {
+        poundHeld = false
+        return true
+      }
+      val now = SystemClock.uptimeMillis()
+      if (poundTime != 0L && now - poundTime < DOUBLE_MS) {
+        // The second quick press: the size of the letters; the first press deletes nothing.
+        handler.removeCallbacks(poundSingle)
+        poundTime = 0L
+        toggleShift()
+      } else {
+        poundTime = now
+        handler.removeCallbacks(poundSingle)
+        handler.postDelayed(poundSingle, DOUBLE_MS)
       }
       return true
     }
@@ -188,6 +210,78 @@ class NikaT9Ime : InputMethodService() {
     lastKey = -1
   }
 
+  private fun newLine() {
+    finish()
+    currentInputConnection?.sendKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_ENTER))
+    currentInputConnection?.sendKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_ENTER))
+    speak(getString(R.string.nika_t9_newline))
+  }
+
+  private fun said(s: String): String =
+    when {
+      s == " " -> getString(R.string.nika_t9_space)
+      s == "\n" -> getString(R.string.nika_t9_newline)
+      s.isBlank() -> getString(R.string.nika_t9_space)
+      else -> s
+    }
+
+  /** Version 98: one press of pound deletes the character before the cursor (or the letter being typed, or a selection). */
+  private fun deleteOne() {
+    val ic = currentInputConnection ?: return
+    if (composing) {
+      handler.removeCallbacks(commit)
+      ic.setComposingText("", 1)
+      composing = false
+      lastKey = -1
+      speak(getString(R.string.nika_t9_deleted, getString(R.string.nika_t9_letter)))
+      return
+    }
+    val sel = ic.getSelectedText(0)
+    if (!sel.isNullOrEmpty()) {
+      ic.commitText("", 1)
+      speak(getString(R.string.nika_t9_deleted, if (sel.length > 40) sel.substring(0, 40) + "…" else sel.toString()))
+      return
+    }
+    val before = ic.getTextBeforeCursor(2, 0)?.toString().orEmpty()
+    if (before.isEmpty()) {
+      speak(getString(R.string.nika_t9_nothing))
+      return
+    }
+    val last =
+      if (before.length == 2 && Character.isSurrogatePair(before[0], before[1])) before else before.substring(before.length - 1)
+    ic.deleteSurroundingText(last.length, 0)
+    NikaDiag.log("t9", "deleted " + last.length + " chars")
+    speak(getString(R.string.nika_t9_deleted, said(last)))
+  }
+
+  /** Version 98: a hold of pound deletes all the text of the field. */
+  private fun deleteAll() {
+    val ic = currentInputConnection ?: return
+    if (composing) {
+      handler.removeCallbacks(commit)
+      ic.setComposingText("", 1)
+      composing = false
+      lastKey = -1
+    }
+    val before = ic.getTextBeforeCursor(100000, 0)?.length ?: 0
+    val after = ic.getTextAfterCursor(100000, 0)?.length ?: 0
+    if (before + after == 0) {
+      speak(getString(R.string.nika_t9_nothing))
+      return
+    }
+    ic.beginBatchEdit()
+    ic.deleteSurroundingText(before, after)
+    ic.endBatchEdit()
+    NikaDiag.log("t9", "all the text is deleted: " + (before + after))
+    try {
+      val v = getSystemService(android.os.Vibrator::class.java)
+      v?.vibrate(android.os.VibrationEffect.createOneShot(60L, android.os.VibrationEffect.DEFAULT_AMPLITUDE))
+    } catch (e: RuntimeException) {
+      // skip
+    }
+    speak(getString(R.string.nika_t9_cleared))
+  }
+
   private fun switchMode() {
     finish()
     mode = (mode + 1) % 3
@@ -219,6 +313,10 @@ class NikaT9Ime : InputMethodService() {
   companion object {
     /** True while a text field is being edited with this keyboard: the keys are only keys of the keyboard then. */
     @Volatile @JvmStatic var typing = false
+
+    private const val HOLD_MS = 600L
+    private const val CLEAR_MS = 1000L
+    private const val DOUBLE_MS = 350L
 
     private val UK = listOf("абвгґ", "дежєз", "иіїйк", "лмно", "прст", "уфхц", "чшщю", "яь")
     private val EN = listOf("abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz")

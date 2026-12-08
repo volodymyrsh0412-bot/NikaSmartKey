@@ -2052,6 +2052,7 @@ public class TalkBackService extends AccessibilityServiceCompat
   protected void onServiceConnected() {
     super.onServiceConnected();
     com.google.android.accessibility.talkback.nikafocus.NikaV129Actions.healPrefs(this);
+    com.google.android.accessibility.talkback.macros.NikaSkDefaults.apply(this);
     com.google.android.accessibility.talkback.macros.NikaUnlock.run(this, () -> { com.google.android.accessibility.utils.NikaUnlabeled.init(this); });
     com.google.android.accessibility.talkback.macros.NikaUnlock.run(this, () -> { com.google.android.accessibility.talkback.clock.NikaClock.get(this).start(); });
     EventId talkbackOnEventId =

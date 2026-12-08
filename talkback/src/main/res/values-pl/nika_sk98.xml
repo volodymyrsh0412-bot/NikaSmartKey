@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_t9_deleted" formatted="true">%1$s, usunięto</string>
+    <string name="nika_t9_letter">litera</string>
+    <string name="nika_t9_nothing">Nie ma nic do usunięcia</string>
+    <string name="nika_t9_cleared">Tekst usunięty</string>
+</resources>
