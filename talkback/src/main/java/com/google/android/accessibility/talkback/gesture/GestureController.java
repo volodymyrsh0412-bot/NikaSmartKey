@@ -288,6 +288,9 @@ public class GestureController {
           service, action.equals(service.getString(R.string.shortcut_value_next)));
       return;
     }
+    if (com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.verticalInstead(service, action)) {
+      return;
+    }
     boolean result = true;
     if (action.equals(service.getString(R.string.switch_gesture_set))) {
       speak(
