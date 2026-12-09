@@ -16,6 +16,11 @@
         android:defaultValue="true"
         android:title="@string/nika_keys_skip_edit_title"
         android:summary="@string/nika_keys_skip_edit_summary" />
+  <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:key="nika_t9_predict"
+        android:defaultValue="false"
+        android:title="@string/nika_t9_predict_title"
+        android:summary="@string/nika_t9_predict_summary" />
   <ListPreference
         android:key="nika_keys_hold_ms"
         android:defaultValue="500"

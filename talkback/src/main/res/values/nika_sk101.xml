@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_locked_tts_title">Speech engine before the first unlock</string>
+    <string name="nika_locked_tts_same">The usual engine</string>
+    <string name="nika_mo_top">Move to the beginning</string>
+    <string name="nika_mo_bottom">Move to the end</string>
+    <string name="nika_mo_before">Move before…</string>
+    <string name="nika_mo_before_title">Before which item?</string>
+    <string name="nika_t9_predict_title">Typing with the dictionary (T9)</string>
+    <string name="nika_t9_predict_summary">One press for each letter, the word is found in the dictionary. Up and down: other words; 0: space; center: the word without a space. After a space the right arrow offers the next word. Star: dictionary, letter by letter, English, digits.</string>
+    <string name="nika_t9_dict">dictionary</string>
+    <string name="nika_t9_letters">letter by letter</string>
+    <string name="nika_t9_noword">Not in the dictionary</string>
+    <string name="nika_t9_nonext">No next word</string>
+    <string name="nika_t9_next_off">Suggestion removed</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_locked_tts_title">Сінтэзатар да першай разблакіроўкі</string>
+    <string name="nika_locked_tts_same">Звычайны сінтэзатар</string>
+    <string name="nika_mo_top">У пачатак</string>
+    <string name="nika_mo_bottom">У канец</string>
+    <string name="nika_mo_before">Перамясціць перад…</string>
+    <string name="nika_mo_before_title">Перад якім пунктам?</string>
+    <string name="nika_t9_predict_title">Набор са слоўнікам (T9)</string>
+    <string name="nika_t9_predict_summary">Адно націсканне на літару, слова Ніка знаходзіць у слоўніку. Стрэлкі ўверх і ўніз — іншыя словы, 0 — прабел, цэнтральная — слова без прабелу. Пасля прабелу стрэлка ўправа прапануе наступнае слова. Зорачка: слоўнік, па літарах, англійская, лічбы.</string>
+    <string name="nika_t9_dict">слоўнік</string>
+    <string name="nika_t9_letters">па літарах</string>
+    <string name="nika_t9_noword">Няма ў слоўніку</string>
+    <string name="nika_t9_nonext">Няма наступнага слова</string>
+    <string name="nika_t9_next_off">Падказка прыбрана</string>
+</resources>

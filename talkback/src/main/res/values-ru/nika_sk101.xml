@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_locked_tts_title">Синтезатор до первой разблокировки</string>
+    <string name="nika_locked_tts_same">Обычный синтезатор</string>
+    <string name="nika_mo_top">В начало</string>
+    <string name="nika_mo_bottom">В конец</string>
+    <string name="nika_mo_before">Переместить перед…</string>
+    <string name="nika_mo_before_title">Перед каким пунктом?</string>
+    <string name="nika_t9_predict_title">Набор со словарём (T9)</string>
+    <string name="nika_t9_predict_summary">Одно нажатие на букву, слово Ника находит в словаре. Стрелки вверх и вниз — другие слова, 0 — пробел, центральная — слово без пробела. После пробела стрелка вправо предлагает следующее слово. Звёздочка: словарь, по буквам, английский, цифры.</string>
+    <string name="nika_t9_dict">словарь</string>
+    <string name="nika_t9_letters">по буквам</string>
+    <string name="nika_t9_noword">Нет в словаре</string>
+    <string name="nika_t9_nonext">Нет следующего слова</string>
+    <string name="nika_t9_next_off">Подсказка убрана</string>
+</resources>

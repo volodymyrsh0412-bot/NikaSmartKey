@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_locked_tts_title">Syntezator przed pierwszym odblokowaniem</string>
+    <string name="nika_locked_tts_same">Zwykły syntezator</string>
+    <string name="nika_mo_top">Na początek</string>
+    <string name="nika_mo_bottom">Na koniec</string>
+    <string name="nika_mo_before">Przenieś przed…</string>
+    <string name="nika_mo_before_title">Przed którym elementem?</string>
+    <string name="nika_t9_predict_title">Pisanie ze słownikiem (T9)</string>
+    <string name="nika_t9_predict_summary">Jedno naciśnięcie na literę, słowo Nika znajduje w słowniku. Strzałki w górę i w dół — inne słowa, 0 — spacja, środkowy — słowo bez spacji. Po spacji strzałka w prawo proponuje następne słowo. Gwiazdka: słownik, litera po literze, angielski, cyfry.</string>
+    <string name="nika_t9_dict">słownik</string>
+    <string name="nika_t9_letters">litera po literze</string>
+    <string name="nika_t9_noword">Brak w słowniku</string>
+    <string name="nika_t9_nonext">Brak następnego słowa</string>
+    <string name="nika_t9_next_off">Podpowiedź usunięta</string>
+</resources>
