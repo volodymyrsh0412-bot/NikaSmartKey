@@ -179,6 +179,8 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
     for (NavigationGestureActions.Category category : NavigationGestureActions.CATEGORIES) {
       addActionItemsToList(builder, createNavigationCategory(category));
     }
+    addActionItemsToList(builder, createNikaSkNavCategory());
+    addActionItemsToList(builder, createNikaSkSwipeCategory());
     addActionItemsToList(builder, createNikaClockCategory());
     addActionItemsToList(builder, createNikaMacroCategory());
     addActionItemsToList(builder, createNikaVoiceCmdCategory());
@@ -282,6 +284,28 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
     return builder.build();
   }
 
+  // Version 104 (SmartKey): the vertical navigation in its own category; the two-finger swipes and all apps.
+  private ImmutableList<ActionItem> createNikaSkNavCategory() {
+    ImmutableList.Builder<ActionItem> builder = createActionListBuilder(R.string.nika_sk104_nav_category, 0, 0);
+    Resources resources = getContext().getResources();
+    for (com.google.android.accessibility.talkback.macros.NikaMacroActions.Fixed fixed : com.google.android.accessibility.talkback.macros.NikaMacroActions.FIXED) {
+      if (!com.google.android.accessibility.talkback.macros.NikaSkGestures.isNav(fixed.getValue())) {
+        continue;
+      }
+      builder.add(new ActionItem(resources.getString(fixed.getLabelRes()), fixed.getValue(), TYPE_ACTION_ITEM));
+    }
+    return builder.build();
+  }
+
+  private ImmutableList<ActionItem> createNikaSkSwipeCategory() {
+    ImmutableList.Builder<ActionItem> builder = createActionListBuilder(R.string.nika_sk104_sw_category, 0, 0);
+    Resources resources = getContext().getResources();
+    for (com.google.android.accessibility.talkback.macros.NikaMacroActions.Fixed fixed : com.google.android.accessibility.talkback.macros.NikaSkGestures.ACTIONS) {
+      builder.add(new ActionItem(resources.getString(fixed.getLabelRes()), fixed.getValue(), TYPE_ACTION_ITEM));
+    }
+    return builder.build();
+  }
+
   private ImmutableList<ActionItem> createNikaClockCategory() {
     ImmutableList.Builder<ActionItem> builder =
         createActionListBuilder(R.string.nika_clock_category, 0, 0);
@@ -325,6 +349,9 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
         createActionListBuilder(R.string.nika_mac_category, 0, 0);
     Resources resources = getContext().getResources();
     for (com.google.android.accessibility.talkback.macros.NikaMacroActions.Fixed fixed : com.google.android.accessibility.talkback.macros.NikaMacroActions.FIXED) {
+      if (com.google.android.accessibility.talkback.macros.NikaSkGestures.isNav(fixed.getValue())) {
+        continue;
+      }
       builder.add(
           new ActionItem(
               resources.getString(fixed.getLabelRes()), fixed.getValue(), TYPE_ACTION_ITEM));

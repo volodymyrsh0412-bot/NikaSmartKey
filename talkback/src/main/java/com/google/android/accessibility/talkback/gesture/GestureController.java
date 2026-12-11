@@ -288,6 +288,11 @@ public class GestureController {
           service, action.equals(service.getString(R.string.shortcut_value_next)));
       return;
     }
+    // Version 104 (SmartKey): "All apps" opens the list of Nika Launcher when it is the home app.
+    if (action.equals(service.getString(R.string.shortcut_value_all_apps))
+        && com.google.android.accessibility.talkback.macros.NikaSkGestures.openLauncherApps(service)) {
+      return;
+    }
     if (com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.verticalInstead(service, action)) {
       return;
     }

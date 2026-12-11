@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="nika_sk104_sw_right">Змах двома пальцями вправо</string>
+  <string name="nika_sk104_sw_left">Змах двома пальцями вліво</string>
+  <string name="nika_sk104_sw_up">Змах двома пальцями вгору</string>
+  <string name="nika_sk104_sw_down">Змах двома пальцями вниз</string>
+  <string name="nika_sk104_all_apps">Усі програми (Ніка Лаунчер, якщо він головний)</string>
+  <string name="nika_sk104_t_gesture">Виконати жест</string>
+  <string name="nika_sk104_t_swipe">Змах двома пальцями</string>
+  <string name="nika_sk104_d_gesture" formatted="true">Жест: %1$s</string>
+  <string name="nika_sk104_nav_category">Вертикальна навігація</string>
+  <string name="nika_sk104_sw_category">Змахи і всі програми</string>
+</resources>

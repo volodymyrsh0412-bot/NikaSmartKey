@@ -85,12 +85,13 @@ object NikaMacroActions {
 
   @JvmStatic
   fun isAction(value: String?): Boolean =
-    value != null && (value.startsWith(PREFIX) || (FIXED + CALLS).any { it.value == value } || NikaVoiceCmds.isCmdAction(value))
+    value != null && (value.startsWith(PREFIX) || (FIXED + CALLS).any { it.value == value } || NikaVoiceCmds.isCmdAction(value) || NikaSkGestures.isAction(value))
 
   @JvmStatic
   fun label(context: Context, value: String?): String? {
     if (value == null) return null
     NikaVoiceCmds.cmdLabel(context, value)?.let { return it }
+    NikaSkGestures.label(context, value)?.let { return it }
     (FIXED + CALLS).firstOrNull { it.value == value }?.let { return context.getString(it.labelRes) }
     if (!value.startsWith(PREFIX)) return null
     val macro = NikaMacros.find(context, value.removePrefix(PREFIX))
@@ -122,6 +123,7 @@ object NikaMacroActions {
         com.google.android.accessibility.talkback.nikafocus.NikaDeleteActions.isAction(value) -> com.google.android.accessibility.talkback.nikafocus.NikaDeleteActions.perform(service, value)
         com.google.android.accessibility.talkback.nikafocus.NikaSmartEdit.isAction(value) -> com.google.android.accessibility.talkback.nikafocus.NikaSmartEdit.perform(service, value)
         NikaVoiceCmds.isCmdAction(value) -> NikaVoiceCmds.performCmd(service, value)
+        NikaSkGestures.isAction(value) -> NikaSkGestures.perform(service, value)
         value.startsWith(PREFIX) -> start(service, value.removePrefix(PREFIX))
         else -> return false
       }
@@ -355,6 +357,15 @@ object NikaMacroActions {
             }
             next(if (step.b == "say" || step.b.isEmpty()) 900L else 400L)
           }
+        }
+        NikaSkGestures.STEP_GESTURE -> {
+          // Version 104 (SmartKey): what is assigned to the gesture now.
+          NikaSkGestures.doGesture(service, step.n)
+          next(700L)
+        }
+        NikaSkGestures.STEP_SWIPE -> {
+          NikaSkGestures.swipe(service, step.a)
+          next(700L)
         }
         NikaMacros.CLIP_CLEAR -> {
           com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.clearClipboard(service)

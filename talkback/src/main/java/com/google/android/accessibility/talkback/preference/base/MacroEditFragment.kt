@@ -259,6 +259,10 @@ class MacroEditFragment : NikaKeysBaseFragment(R.xml.nika_list_preferences) {
           ),
         ) + (if (s.n == 1) getString(R.string.nika_mac_askai_quiet_d) else "")
       NikaMacros.CLIP_CLEAR -> getString(R.string.nika_mac_t_clipclear)
+      com.google.android.accessibility.talkback.macros.NikaSkGestures.STEP_GESTURE ->
+        getString(R.string.nika_sk104_d_gesture, com.google.android.accessibility.talkback.macros.NikaSkGestures.gestureName(requireContext(), s.n))
+      com.google.android.accessibility.talkback.macros.NikaSkGestures.STEP_SWIPE ->
+        com.google.android.accessibility.talkback.macros.NikaSkGestures.label(requireContext(), s.a) ?: s.a
       else -> s.type
     }
 
@@ -376,7 +380,7 @@ class MacroEditFragment : NikaKeysBaseFragment(R.xml.nika_list_preferences) {
   }
 
   private fun chooseStepType() {
-    val shortSteps = intArrayOf(0, 1, 2, 3, 4, 5, 16, 21, 22, 23)
+    val shortSteps = intArrayOf(0, 1, 2, 3, 4, 5, 24, 25, 16, 21, 22, 23)
     val act = activity ?: return
     val labels =
       arrayOf(
@@ -404,6 +408,8 @@ class MacroEditFragment : NikaKeysBaseFragment(R.xml.nika_list_preferences) {
         getString(R.string.nika_mac_t_smartvoice),
         getString(R.string.nika_mac_t_askai),
         getString(R.string.nika_mac_t_clipclear),
+        getString(R.string.nika_sk104_t_gesture),
+        getString(R.string.nika_sk104_t_swipe),
       )
     AlertDialog.Builder(act)
       .setTitle(R.string.nika_mac_add_step)
@@ -444,6 +450,8 @@ class MacroEditFragment : NikaKeysBaseFragment(R.xml.nika_list_preferences) {
           21 -> add(NikaMacros.Step(NikaMacros.SMART_VOICE))
           22 -> askText(labels[22], "", false) { q -> chooseAskMode(q) }
           23 -> add(NikaMacros.Step(NikaMacros.CLIP_CLEAR))
+          24 -> chooseGestureStep()
+          25 -> chooseSwipeStep()
           17 ->
             chooseCondition { k, v ->
               askText(getString(R.string.nika_mac_wait_seconds), "10", true) { sec ->
@@ -451,6 +459,33 @@ class MacroEditFragment : NikaKeysBaseFragment(R.xml.nika_list_preferences) {
               }
             }
         }
+      }
+      .setNegativeButton(android.R.string.cancel, null)
+      .show()
+  }
+
+  /** Version 104 (SmartKey): a step that does what is assigned to a gesture. */
+  private fun chooseGestureStep() {
+    val act = activity ?: return
+    val list = com.google.android.accessibility.talkback.macros.NikaSkGestures.gestureChoices(requireContext())
+    if (list.isEmpty()) return
+    AlertDialog.Builder(act)
+      .setTitle(R.string.nika_sk104_t_gesture)
+      .setItems(list.map { it.second }.toTypedArray()) { _, which ->
+        add(NikaMacros.Step(com.google.android.accessibility.talkback.macros.NikaSkGestures.STEP_GESTURE, n = list[which].first))
+      }
+      .setNegativeButton(android.R.string.cancel, null)
+      .show()
+  }
+
+  /** Version 104 (SmartKey): a swipe with two fingers. */
+  private fun chooseSwipeStep() {
+    val act = activity ?: return
+    val list = com.google.android.accessibility.talkback.macros.NikaSkGestures.SWIPES
+    AlertDialog.Builder(act)
+      .setTitle(R.string.nika_sk104_t_swipe)
+      .setItems(list.map { getString(it.labelRes) }.toTypedArray()) { _, which ->
+        add(NikaMacros.Step(com.google.android.accessibility.talkback.macros.NikaSkGestures.STEP_SWIPE, a = list[which].value))
       }
       .setNegativeButton(android.R.string.cancel, null)
       .show()

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="nika_sk104_sw_right">Two-finger swipe right</string>
+  <string name="nika_sk104_sw_left">Two-finger swipe left</string>
+  <string name="nika_sk104_sw_up">Two-finger swipe up</string>
+  <string name="nika_sk104_sw_down">Two-finger swipe down</string>
+  <string name="nika_sk104_all_apps">All apps (Nika Launcher when it is the home app)</string>
+  <string name="nika_sk104_t_gesture">Do a gesture</string>
+  <string name="nika_sk104_t_swipe">Two-finger swipe</string>
+  <string name="nika_sk104_d_gesture" formatted="true">Gesture: %1$s</string>
+  <string name="nika_sk104_nav_category">Vertical navigation</string>
+  <string name="nika_sk104_sw_category">Swipes and all apps</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="nika_sk104_sw_right">Узмах двума пальцамі ўправа</string>
+  <string name="nika_sk104_sw_left">Узмах двума пальцамі ўлева</string>
+  <string name="nika_sk104_sw_up">Узмах двума пальцамі ўверх</string>
+  <string name="nika_sk104_sw_down">Узмах двума пальцамі ўніз</string>
+  <string name="nika_sk104_all_apps">Усе праграмы (Ніка Лаўнчар, калі ён галоўны)</string>
+  <string name="nika_sk104_t_gesture">Выканаць жэст</string>
+  <string name="nika_sk104_t_swipe">Узмах двума пальцамі</string>
+  <string name="nika_sk104_d_gesture" formatted="true">Жэст: %1$s</string>
+  <string name="nika_sk104_nav_category">Вертыкальная навігацыя</string>
+  <string name="nika_sk104_sw_category">Узмахі і ўсе праграмы</string>
+</resources>

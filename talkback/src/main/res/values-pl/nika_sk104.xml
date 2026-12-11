@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="nika_sk104_sw_right">Przesunięcie dwoma palcami w prawo</string>
+  <string name="nika_sk104_sw_left">Przesunięcie dwoma palcami w lewo</string>
+  <string name="nika_sk104_sw_up">Przesunięcie dwoma palcami w górę</string>
+  <string name="nika_sk104_sw_down">Przesunięcie dwoma palcami w dół</string>
+  <string name="nika_sk104_all_apps">Wszystkie aplikacje (Nika Launcher, jeśli jest główny)</string>
+  <string name="nika_sk104_t_gesture">Wykonaj gest</string>
+  <string name="nika_sk104_t_swipe">Przesunięcie dwoma palcami</string>
+  <string name="nika_sk104_d_gesture" formatted="true">Gest: %1$s</string>
+  <string name="nika_sk104_nav_category">Nawigacja pionowa</string>
+  <string name="nika_sk104_sw_category">Przesunięcia i wszystkie aplikacje</string>
+</resources>
