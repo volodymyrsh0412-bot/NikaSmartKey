@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_keypass_apps_title">Apps that get the keys</string>
+    <string name="nika_keypass_apps_summary">When one of these apps is on the screen (package names separated by commas), a single press of 0-9, * and # goes to the app; a hold or a double press set in SmartKey stays with SmartKey.</string>
+    <string name="nika_keypass_keep_title">Keys that always stay with SmartKey</string>
+    <string name="nika_keypass_keep_summary">Keys from 0-9, * and # (separated by commas) that are not given to the apps of the list, for example: 0</string>
+</resources>

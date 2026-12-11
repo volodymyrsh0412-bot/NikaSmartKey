@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_keypass_apps_title">Aplikacje, którym oddawać klawisze</string>
+    <string name="nika_keypass_apps_summary">Gdy ta aplikacja jest na ekranie (nazwy pakietów po przecinku), pojedyncze naciśnięcie 0–9, * i # trafia do aplikacji; przytrzymanie lub podwójne ustawione w SmartKey zostają w SmartKey.</string>
+    <string name="nika_keypass_keep_title">Klawisze zawsze dla SmartKey</string>
+    <string name="nika_keypass_keep_summary">Klawisze 0–9, * i # (po przecinku), których nie oddaje się aplikacjom z listy, na przykład: 0</string>
+</resources>

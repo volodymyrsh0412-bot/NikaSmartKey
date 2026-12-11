@@ -16,6 +16,16 @@
         android:defaultValue="true"
         android:title="@string/nika_keys_skip_edit_title"
         android:summary="@string/nika_keys_skip_edit_summary" />
+  <EditTextPreference
+        android:key="nika_keypass_apps"
+        android:defaultValue="ua.nika.playstream"
+        android:title="@string/nika_keypass_apps_title"
+        android:summary="@string/nika_keypass_apps_summary" />
+  <EditTextPreference
+        android:key="nika_keypass_keep"
+        android:defaultValue=""
+        android:title="@string/nika_keypass_keep_title"
+        android:summary="@string/nika_keypass_keep_summary" />
   <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
         android:key="nika_t9_predict"
         android:defaultValue="false"

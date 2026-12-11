@@ -362,7 +362,7 @@ class NikaKeyActions(private val service: TalkBackService) {
       comboDownAt[code] = now
       if (helpOn()) return false
       if (!prefs.getBoolean(PREF_ENABLED, true)) return false
-      if ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || (inEditField && prefs.getBoolean(PREF_SKIP_EDIT, true))))))))))))))))))))))) && com.google.android.accessibility.talkback.nikafocus.NikaV129Actions.editActive(service)) && nikaTypingKey(code))))))))))))))))))) return false
+      if ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || (inEditField && prefs.getBoolean(PREF_SKIP_EDIT, true))))))))))))))))))))))))) && com.google.android.accessibility.talkback.nikafocus.NikaV129Actions.editActive(service)) && nikaTypingKey(code))))))))))))))))))) return false
       for (other in others) {
         val slot = comboSlotOf(other, code) ?: continue
         val a = comboActions(prefs, slot)
@@ -626,7 +626,7 @@ class NikaKeyActions(private val service: TalkBackService) {
       return false
     }
     if (!isVolume) {
-      if ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || (inEditField && prefs.getBoolean(PREF_SKIP_EDIT, true))))))))))))))))))))))) && com.google.android.accessibility.talkback.nikafocus.NikaV129Actions.editActive(service)) && nikaTypingKey(code))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) {
+      if ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || ((com.google.android.accessibility.talkback.macros.NikaT9Ime.typing || (inEditField && prefs.getBoolean(PREF_SKIP_EDIT, true))))))))))))))))))))))))) && com.google.android.accessibility.talkback.nikafocus.NikaV129Actions.editActive(service)) && nikaTypingKey(code))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) {
         note.append(", text field")
         return false
       }
@@ -640,6 +640,7 @@ class NikaKeyActions(private val service: TalkBackService) {
       }
     }
     val actions = actionsFor(prefs, slot, isVolume)
+    nikaPassApply(actions, code, isVolume, prefs, note)?.let { return it }
     val hasTap1 = actions[0] != UNASSIGNED
     val hasHold = actions[1] != UNASSIGNED
     val hasTap2 = actions[2] != UNASSIGNED
@@ -745,7 +746,52 @@ class NikaKeyActions(private val service: TalkBackService) {
     }
   }
 
+  // nika-keypass-app (SmartKey 103): the keys for the apps of the list (Nika Playstream).
+  private fun nikaKeyName(code: Int): String = when (code) {
+    KeyEvent.KEYCODE_STAR -> "*"
+    KeyEvent.KEYCODE_POUND -> "#"
+    else -> (code - KeyEvent.KEYCODE_0).toString()
+  }
+  private fun nikaPassApp(prefs: SharedPreferences, code: Int): String? {
+    if (code !in KeyEvent.KEYCODE_0..KeyEvent.KEYCODE_POUND) return null
+    val apps = (prefs.getString("nika_keypass_apps", "ua.nika.playstream") ?: "")
+      .split(",", ";", " ").map { it.trim() }.filter { it.isNotEmpty() }
+    if (apps.isEmpty()) return null
+    val pkg = try { service.rootInActiveWindow?.packageName?.toString() } catch (e: Throwable) { null } ?: return null
+    if (pkg !in apps) return null
+    val keep = prefs.getString("nika_keypass_keep", "") ?: ""
+    if (keep.split(",", ";", " ").map { it.trim() }.contains(nikaKeyName(code))) return null
+    return pkg
+  }
+  /** null - as usual; false - the whole key goes to the app; the actions may get the forwarding instead of the single press. */
+  private fun nikaPassApply(actions: Array<String>, code: Int, isVolume: Boolean, prefs: SharedPreferences, note: StringBuilder): Boolean? {
+    if (isVolume) return null
+    val pkg = nikaPassApp(prefs, code) ?: return null
+    val hold = actions[1] != UNASSIGNED
+    val multi = actions[2] != UNASSIGNED || actions[3] != UNASSIGNED
+    if (!hold && !multi) {
+      note.append(", the key goes to ").append(pkg)
+      return false
+    }
+    actions[0] = "nika_fwd_tap:" + code + ":" + pkg
+    if (!hold) actions[1] = "nika_fwd_hold:" + code + ":" + pkg
+    note.append(", the single press goes to ").append(pkg)
+    return null
+  }
+  private fun nikaForward(action: String) {
+    try {
+      val p = action.split(":")
+      val i = android.content.Intent(p[2] + ".KEY").setPackage(p[2])
+        .putExtra("key", p[1].toInt()).putExtra("hold", p[0] == "nika_fwd_hold")
+      service.sendBroadcast(i)
+      com.google.android.accessibility.utils.NikaDiag.log("key", "sent to " + p[2] + ": " + action)
+    } catch (e: Throwable) {
+      com.google.android.accessibility.utils.NikaDiag.log("key", "forward failed: " + e)
+    }
+  }
+
   private fun perform(action: String) {
+    if (action.startsWith("nika_fwd_")) { nikaForward(action); return }
     service.performNikaKeyAction(action)
   }
 

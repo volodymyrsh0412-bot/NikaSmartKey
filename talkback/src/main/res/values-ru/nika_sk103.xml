@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nika_keypass_apps_title">Программы, которым отдавать клавиши</string>
+    <string name="nika_keypass_apps_summary">Когда эта программа на экране (имена пакетов через запятую), одинарное нажатие 0–9, * и # идёт в программу; удержание или двойное, назначенные в SmartKey, остаются за SmartKey.</string>
+    <string name="nika_keypass_keep_title">Клавиши, которые всегда за SmartKey</string>
+    <string name="nika_keypass_keep_summary">Клавиши 0–9, * и # (через запятую), которые не отдаются программам из списка, например: 0</string>
+</resources>
