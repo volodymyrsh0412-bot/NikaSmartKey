@@ -3646,12 +3646,7 @@ public class TalkBackService extends AccessibilityServiceCompat
             prefs, res, R.string.pref_log_overlay_key, R.bool.pref_log_overlay_default);
     diagnosticOverlayController.setLogOverlayEnabled(logOverlayEnabled);
 
-    accessibilityEventProcessor.setSpeakWhenScreenOff(
-        VerbosityPreferences.getPreferenceValueBool(
-            prefs,
-            res,
-            res.getString(R.string.pref_screenoff_key),
-            res.getBoolean(R.bool.pref_screenoff_default)));
+    accessibilityEventProcessor.setSpeakWhenScreenOff(com.google.android.accessibility.talkback.notifications.NikaNotifWhen.speakWhenOff(prefs));
 
     accessibilityEventProcessor.setDumpEventMask(
         prefs.getInt(res.getString(R.string.pref_dump_event_mask_key), 0));

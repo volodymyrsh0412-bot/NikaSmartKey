@@ -72,6 +72,33 @@ object NikaSkGestures {
       value == com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.VERT_UP ||
       value == com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.VERT_TOGGLE
 
+  // Version 105: the categories of the actions of the list FIXED that are not macros.
+  const val KIND_NONE = 0
+  const val KIND_NAV = 1
+  const val KIND_EDIT = 2
+  const val KIND_VOICE = 3
+
+  @JvmStatic
+  fun kind(value: String?): Int =
+    when (value) {
+      com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.VERT_DOWN,
+      com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.VERT_UP,
+      com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.VERT_TOGGLE -> KIND_NAV
+      com.google.android.accessibility.talkback.nikafocus.NikaSmartEdit.ACTION,
+      com.google.android.accessibility.talkback.nikafocus.NikaSmartEdit.CLIP_PASTE,
+      com.google.android.accessibility.talkback.nikafocus.NikaDeleteActions.BACK,
+      com.google.android.accessibility.talkback.nikafocus.NikaDeleteActions.FWD,
+      com.google.android.accessibility.talkback.nikafocus.NikaDeleteActions.WORD_BACK,
+      com.google.android.accessibility.talkback.nikafocus.NikaDeleteActions.WORD_FWD -> KIND_EDIT
+      com.google.android.accessibility.talkback.nikafocus.NikaSmartVoice.ACTION,
+      com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.GRID,
+      com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.OCR,
+      com.google.android.accessibility.talkback.nikafocus.NikaScreenTargets.SET_VALUE -> KIND_VOICE
+      else -> KIND_NONE
+    }
+
+  @JvmStatic fun isMoved(value: String?): Boolean = kind(value) != KIND_NONE
+
   @JvmStatic
   fun perform(service: TalkBackService, value: String): Boolean {
     return when (value) {
@@ -142,8 +169,15 @@ object NikaSkGestures {
   }
 
   /** Does what is assigned to the gesture now, as if it was made on the screen. */
+  private val recent = ArrayDeque<Long>()
+
   @JvmStatic
   fun doGesture(service: TalkBackService, gestureId: Int) {
+    // A macro that does the gesture of itself would run without end: not more than 20 gestures in 10 seconds.
+    val now = android.os.SystemClock.uptimeMillis()
+    while (recent.isNotEmpty() && now - recent.first() > 10_000L) recent.removeFirst()
+    if (recent.size >= 20) return
+    recent.addLast(now)
     service.nikaGestureController()?.onGesture(gestureId, Performance.EVENT_ID_UNTRACKED)
   }
 
