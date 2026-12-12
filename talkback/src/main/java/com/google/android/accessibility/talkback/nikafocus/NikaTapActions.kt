@@ -77,7 +77,7 @@ object NikaTapActions {
     val path = Path()
     path.moveTo(r.exactCenterX(), r.exactCenterY())
     val stroke = GestureDescription.StrokeDescription(path, 0L, 50L)
-    service.dispatchGesture(GestureDescription.Builder().addStroke(stroke).build(), null, null)
+    com.google.android.accessibility.talkback.nikafocus.NikaV129Actions.dispatchOwn(service, GestureDescription.Builder().addStroke(stroke).build(), null, null)
   }
 
   private fun toggle(

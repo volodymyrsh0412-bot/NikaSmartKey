@@ -259,7 +259,7 @@ object NikaScreenTargets {
       val path = Path()
       path.moveTo(x, y)
       try {
-        service.dispatchGesture(
+        com.google.android.accessibility.talkback.nikafocus.NikaV129Actions.dispatchOwn(service, 
           GestureDescription.Builder().addStroke(GestureDescription.StrokeDescription(path, 0L, 60L)).build(),
           null,
           null,

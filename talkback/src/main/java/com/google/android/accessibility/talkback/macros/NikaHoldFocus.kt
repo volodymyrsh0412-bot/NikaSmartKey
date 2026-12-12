@@ -110,7 +110,7 @@ object NikaHoldFocus {
     val path = Path()
     path.moveTo(x, y)
     val s = GestureDescription.StrokeDescription(path, 0L, 400L, true)
-    if (!service.dispatchGesture(GestureDescription.Builder().addStroke(s).build(), null, null)) {
+    if (!com.google.android.accessibility.talkback.nikafocus.NikaV129Actions.dispatchOwn(service, GestureDescription.Builder().addStroke(s).build(), null, null)) {
       say(service, service.getString(R.string.nika_hold_focus_none))
       return
     }
@@ -136,7 +136,7 @@ object NikaHoldFocus {
     val service = svc ?: return
     val path = Path()
     path.moveTo(x, y)
-    service.dispatchGesture(
+    com.google.android.accessibility.talkback.nikafocus.NikaV129Actions.dispatchOwn(service, 
       GestureDescription.Builder().addStroke(prev.continueStroke(path, 0L, 100L, false)).build(),
       null,
       null,

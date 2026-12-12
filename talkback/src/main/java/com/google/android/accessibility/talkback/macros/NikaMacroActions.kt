@@ -515,7 +515,7 @@ object NikaMacroActions {
     heldStroke = stroke
     heldX = x
     heldY = y
-    return service.dispatchGesture(GestureDescription.Builder().addStroke(stroke).build(), null, null)
+    return com.google.android.accessibility.talkback.nikafocus.NikaV129Actions.dispatchOwn(service, GestureDescription.Builder().addStroke(stroke).build(), null, null)
   }
 
   /** Lifts the held finger, after moving it [Step.n] millimetres in the direction [Step.a]. */
@@ -545,7 +545,7 @@ object NikaMacroActions {
     if (endX != heldX || endY != heldY) path.lineTo(endX, endY)
     val duration = (mm * 15L).coerceAtLeast(100L)
     val stroke = prev.continueStroke(path, 0L, duration, false)
-    service.dispatchGesture(GestureDescription.Builder().addStroke(stroke).build(), null, null)
+    com.google.android.accessibility.talkback.nikafocus.NikaV129Actions.dispatchOwn(service, GestureDescription.Builder().addStroke(stroke).build(), null, null)
   }
 
   /** Taps the place of the screen given in percents: a = across (0..100), b = down (0..100). */
@@ -556,7 +556,7 @@ object NikaMacroActions {
     val path = Path()
     path.moveTo(x, y)
     val stroke = GestureDescription.StrokeDescription(path, 0L, 60L)
-    service.dispatchGesture(GestureDescription.Builder().addStroke(stroke).build(), null, null)
+    com.google.android.accessibility.talkback.nikafocus.NikaV129Actions.dispatchOwn(service, GestureDescription.Builder().addStroke(stroke).build(), null, null)
   }
 
   /**

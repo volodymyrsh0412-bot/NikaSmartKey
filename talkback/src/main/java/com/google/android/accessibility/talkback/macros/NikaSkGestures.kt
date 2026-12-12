@@ -127,7 +127,7 @@ object NikaSkGestures {
     }
     val stroke = GestureDescription.StrokeDescription(path, 0L, 180L)
     return try {
-      service.dispatchGesture(GestureDescription.Builder().addStroke(stroke).build(), null, null)
+      com.google.android.accessibility.talkback.nikafocus.NikaV129Actions.dispatchOwn(service, GestureDescription.Builder().addStroke(stroke).build(), null, null)
     } catch (e: RuntimeException) {
       false
     }

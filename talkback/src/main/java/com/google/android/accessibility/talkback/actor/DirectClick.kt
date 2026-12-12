@@ -254,7 +254,7 @@ internal constructor(
       val handler = Handler(Looper.getMainLooper())
       return DirectClick(
         locate = { node -> screenPoint(service, node) },
-        dispatch = { gesture, callback -> service.dispatchGesture(gesture, callback, handler) },
+        dispatch = { gesture, callback -> com.google.android.accessibility.talkback.nikafocus.NikaV129Actions.dispatchOwn(service, gesture, callback, handler) },
         readyToPress = readyToPress,
         passThrough = passThrough,
         clickTheUsualWay = clickTheUsualWay,

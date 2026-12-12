@@ -18,6 +18,7 @@ package com.google.android.accessibility.talkback.nikafocus
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityServiceInfo
+import android.accessibilityservice.GestureDescription
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -494,6 +495,55 @@ object NikaV129Actions {
       NikaDiag.log("touchlock", "the own touch cannot pass the lock: " + e)
       false
     }
+  }
+
+  /**
+   * Version 108: every own touch of SmartKey goes through here (the kit puts this call in place of dispatchGesture).
+   * While the screen is locked, the lock window lets the touch through for its time; otherwise it is the usual call.
+   */
+  @JvmStatic
+  fun dispatchOwn(
+    service: AccessibilityService,
+    gesture: GestureDescription,
+    callback: AccessibilityService.GestureResultCallback?,
+    h: Handler?,
+  ): Boolean {
+    val wasOpen = ownTouches > 0
+    if (!ownGestureStart(service)) return service.dispatchGesture(gesture, callback, h)
+    var done = false
+    val end = Runnable {
+      if (!done) {
+        done = true
+        ownGestureEnd(service)
+      }
+    }
+    val wrap =
+      object : AccessibilityService.GestureResultCallback() {
+        override fun onCompleted(g: GestureDescription?) {
+          handler.postDelayed(end, 150L)
+          callback?.onCompleted(g)
+        }
+
+        override fun onCancelled(g: GestureDescription?) {
+          handler.postDelayed(end, 150L)
+          callback?.onCancelled(g)
+        }
+      }
+    var len = 0L
+    for (i in 0 until gesture.strokeCount) {
+      val st = gesture.getStroke(i)
+      len = maxOf(len, st.startTime + st.duration)
+    }
+    // The window needs a moment to stop eating the touches (not needed if it is already open for another touch).
+    val wait = if (wasOpen) 0L else 120L
+    handler.postDelayed({
+      if (!service.dispatchGesture(gesture, wrap, h)) {
+        end.run()
+        callback?.onCancelled(gesture)
+      }
+    }, wait)
+    handler.postDelayed(end, wait + len + 2000L)
+    return true
   }
 
   /** After an own touch: the lock window eats the touches again. */

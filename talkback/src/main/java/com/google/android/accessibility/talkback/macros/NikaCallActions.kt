@@ -159,7 +159,7 @@ object NikaCallActions {
     val g = GestureDescription.Builder()
     g.addStroke(GestureDescription.StrokeDescription(a, 0L, 450L))
     g.addStroke(GestureDescription.StrokeDescription(c, 0L, 450L))
-    val ok = service.dispatchGesture(g.build(), null, null)
+    val ok = com.google.android.accessibility.talkback.nikafocus.NikaV129Actions.dispatchOwn(service, g.build(), null, null)
     NikaDiag.log("call", "viber: two fingers " + dx + "," + dy + ": " + ok)
     return true
   }
@@ -219,7 +219,7 @@ object NikaCallActions {
       val path = Path()
       path.moveTo(b.exactCenterX(), b.top + b.height() * 0.4f)
       NikaDiag.log("call", "touch to show the buttons")
-      service.dispatchGesture(
+      com.google.android.accessibility.talkback.nikafocus.NikaV129Actions.dispatchOwn(service, 
         GestureDescription.Builder().addStroke(GestureDescription.StrokeDescription(path, 0L, 60L)).build(),
         null,
         null,
@@ -281,7 +281,7 @@ object NikaCallActions {
     val path = Path()
     path.moveTo(x, y)
     val stroke = GestureDescription.StrokeDescription(path, 0L, 60L)
-    return service.dispatchGesture(GestureDescription.Builder().addStroke(stroke).build(), null, null)
+    return com.google.android.accessibility.talkback.nikafocus.NikaV129Actions.dispatchOwn(service, GestureDescription.Builder().addStroke(stroke).build(), null, null)
   }
 
   /** For the diary: what the screen reader can see when no button was found. */

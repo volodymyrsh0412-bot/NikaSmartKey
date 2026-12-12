@@ -266,7 +266,7 @@ object NikaGeminiVisual {
       val path = Path()
       path.moveTo(r.exactCenterX(), r.exactCenterY())
       val g = GestureDescription.Builder().addStroke(GestureDescription.StrokeDescription(path, 0L, 60L)).build()
-      service.dispatchGesture(g, null, null)
+      com.google.android.accessibility.talkback.nikafocus.NikaV129Actions.dispatchOwn(service, g, null, null)
     } catch (e: RuntimeException) {
       NikaDiag.log("gemini", "tap failed: " + e)
     }

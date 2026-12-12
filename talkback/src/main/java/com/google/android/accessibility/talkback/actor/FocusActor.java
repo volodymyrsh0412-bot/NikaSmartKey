@@ -505,7 +505,7 @@ public class FocusActor implements UserInputEventListener {
             .addStroke(new StrokeDescription(path, /* startTime= */ 0, durationMs))
             .addStroke(new StrokeDescription(path, durationMs + STROKE_TIME_GAP_MS, durationMs))
             .build();
-    return accessibilityService.dispatchGesture(
+    return com.google.android.accessibility.talkback.nikafocus.NikaV129Actions.dispatchOwn(accessibilityService, 
         gestureDescription, /* callback= */ null, /* handler= */ null);
   }
 
@@ -526,7 +526,7 @@ public class FocusActor implements UserInputEventListener {
             .addStroke(
                 new StrokeDescription(path, 3L * (durationMs + STROKE_TIME_GAP_MS), durationMs))
             .build();
-    return accessibilityService.dispatchGesture(
+    return com.google.android.accessibility.talkback.nikafocus.NikaV129Actions.dispatchOwn(accessibilityService, 
         gestureDescription, /* callback= */ null, /* handler= */ null);
   }
 

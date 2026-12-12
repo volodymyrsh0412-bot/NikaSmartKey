@@ -1952,64 +1952,6 @@ public class TalkBackService extends AccessibilityServiceCompat
     }
   }
 
-  // Nika SmartKey 107: an own touch passes the window of the touch lock for a moment.
-  @Override
-  public boolean dispatchGesture(
-      android.accessibilityservice.GestureDescription gesture,
-      android.accessibilityservice.AccessibilityService.GestureResultCallback callback,
-      Handler handler) {
-    if (!com.google.android.accessibility.talkback.nikafocus.NikaV129Actions.ownGestureStart(this)) {
-      return super.dispatchGesture(gesture, callback, handler);
-    }
-    final Handler nikaMain = new Handler(Looper.getMainLooper());
-    final boolean[] nikaDone = {false};
-    final Runnable nikaEnd =
-        () -> {
-          if (!nikaDone[0]) {
-            nikaDone[0] = true;
-            com.google.android.accessibility.talkback.nikafocus.NikaV129Actions.ownGestureEnd(TalkBackService.this);
-          }
-        };
-    final android.accessibilityservice.AccessibilityService.GestureResultCallback nikaInner = callback;
-    final android.accessibilityservice.AccessibilityService.GestureResultCallback nikaWrap =
-        new android.accessibilityservice.AccessibilityService.GestureResultCallback() {
-          @Override
-          public void onCompleted(android.accessibilityservice.GestureDescription g) {
-            nikaMain.postDelayed(nikaEnd, 150);
-            if (nikaInner != null) {
-              nikaInner.onCompleted(g);
-            }
-          }
-  
-          @Override
-          public void onCancelled(android.accessibilityservice.GestureDescription g) {
-            nikaMain.postDelayed(nikaEnd, 150);
-            if (nikaInner != null) {
-              nikaInner.onCancelled(g);
-            }
-          }
-        };
-    long nikaLen = 0;
-    for (int i = 0; i < gesture.getStrokeCount(); i++) {
-      android.accessibilityservice.GestureDescription.StrokeDescription st = gesture.getStroke(i);
-      nikaLen = Math.max(nikaLen, st.getStartTime() + st.getDuration());
-    }
-    // The window needs a moment to stop eating the touches, then the touch goes.
-    nikaMain.postDelayed(
-        () -> {
-          boolean ok = TalkBackService.super.dispatchGesture(gesture, nikaWrap, handler);
-          if (!ok) {
-            nikaEnd.run();
-            if (nikaInner != null) {
-              nikaInner.onCancelled(gesture);
-            }
-          }
-        },
-        120);
-    nikaMain.postDelayed(nikaEnd, 120 + nikaLen + 2000);
-    return true;
-  }
-
   @Override
   public void onInterrupt() {
     interruptAllFeedback(/* stopTtsSpeechCompletely= */ false);
