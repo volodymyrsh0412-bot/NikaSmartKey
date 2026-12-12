@@ -472,6 +472,48 @@ object NikaV129Actions {
     }
   }
 
+  // Version 107: the own touches of SmartKey (a tap when an app does not let its element be pressed, macros, swipes)
+  // pass the lock window for a moment; the fingers stay locked.
+  private var ownTouches = 0
+
+  /** Before an own touch: the lock window lets the touches through. True if the screen is locked. */
+  @JvmStatic
+  fun ownGestureStart(service: AccessibilityService): Boolean {
+    val v = lockView ?: return false
+    return try {
+      if (ownTouches == 0) {
+        val wm = service.getSystemService(Context.WINDOW_SERVICE) as WindowManager
+        val lp = v.layoutParams as WindowManager.LayoutParams
+        lp.flags = lp.flags or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
+        wm.updateViewLayout(v, lp)
+      }
+      ownTouches++
+      NikaDiag.log("touchlock", "an own touch of SmartKey passes the lock")
+      true
+    } catch (e: RuntimeException) {
+      NikaDiag.log("touchlock", "the own touch cannot pass the lock: " + e)
+      false
+    }
+  }
+
+  /** After an own touch: the lock window eats the touches again. */
+  @JvmStatic
+  fun ownGestureEnd(service: AccessibilityService) {
+    if (ownTouches <= 0) return
+    ownTouches--
+    if (ownTouches > 0) return
+    val v = lockView ?: return
+    try {
+      val wm = service.getSystemService(Context.WINDOW_SERVICE) as WindowManager
+      val lp = v.layoutParams as WindowManager.LayoutParams
+      lp.flags = lp.flags and WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE.inv()
+      wm.updateViewLayout(v, lp)
+      NikaDiag.log("touchlock", "the lock eats the touches again")
+    } catch (e: RuntimeException) {
+      NikaDiag.log("touchlock", "the lock cannot be restored: " + e)
+    }
+  }
+
   private fun toggleTouchLock(service: TalkBackService) {
     val wm = service.getSystemService(Context.WINDOW_SERVICE) as WindowManager
     val old = lockView
@@ -482,6 +524,7 @@ object NikaV129Actions {
         // already gone
       }
       lockView = null
+      ownTouches = 0
       lockKeep?.let { handler.removeCallbacks(it) }
       lockKeep = null
       if (lockPassthrough) {
